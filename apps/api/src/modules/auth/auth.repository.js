@@ -4,6 +4,7 @@ export async function findUsersForLogin(correo) {
   return prisma.usuarios.findMany({
     where: {
       fecha_eliminacion: null,
+      invitacion_hash: null,
 
       correo: {
         equals: correo,

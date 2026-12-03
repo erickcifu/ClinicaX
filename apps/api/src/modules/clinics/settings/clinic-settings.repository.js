@@ -11,6 +11,7 @@ export async function findClinicSettingsByClinicId(id) {
         id_clinica: true,
         nombre: true,
         logo_url: true,
+        nit: true, direccion: true, telefono: true, correo: true,
         zona_horaria: true,
         estado: true,
       },

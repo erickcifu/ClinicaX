@@ -1,5 +1,6 @@
 import {
   createBrowserRouter,
+  Navigate,
   RouterProvider,
 } from "react-router-dom";
 
@@ -9,14 +10,38 @@ import RoleRoute from "../../components/auth/RoleRoute.jsx";
 
 import DashboardPage from "../../pages/DashboardPage.jsx";
 import ClinicsPage from "../../features/clinics/pages/ClinicsPage.jsx";
+import ClinicAdministratorsPage from "../../features/clinics/pages/ClinicAdministratorsPage.jsx";
 import ClinicSettingsPage from "../../features/clinics/pages/ClinicSettingsPage.jsx";
 import LoginPage from "../../features/auth/pages/LoginPage.jsx";
 import PatientsPage from "../../features/patients/pages/PatientsPage.jsx";
 import PatientDetailPage from "../../features/patients/pages/PatientDetailPage.jsx";
 import AppointmentsPage from "../../features/appointments/pages/AppointmentsPage.jsx";
+import ReportsPage from "../../features/reports/pages/ReportsPage.jsx";
 
+
+import ActivateAccountPage from "../../features/auth/pages/ActivateAccountPage.jsx";
+import DentistsPage from "../../features/users/pages/DentistsPage.jsx";
+import { useAuth } from "../../features/auth/context/useAuth.js";
+
+function ClinicSettingsEntry() {
+  const { isPlatformUser } = useAuth();
+
+  return isPlatformUser
+    ? <Navigate to="/clinics" replace />
+    : <RoleRoute allowedRoles={["ADMIN"]}><ClinicSettingsPage isOwnClinic /></RoleRoute>;
+}
+
+import TreatmentCatalogPage from "../../features/treatment-catalog/pages/TreatmentCatalogPage.jsx";
 
 const router = createBrowserRouter([
+  {
+    path: "/activar-cuenta",
+    element: <ActivateAccountPage />,
+  },
+  {
+    path: "/restablecer-contrasena",
+    element: <ActivateAccountPage resetPassword />,
+  },
   {
     path: "/login",
     element: <LoginPage />,
@@ -32,6 +57,8 @@ const router = createBrowserRouter([
     ),
 
     children: [
+      { path: "treatment-catalog", element: <RoleRoute allowedRoles={["ADMIN"]}><TreatmentCatalogPage /></RoleRoute> },
+      { path: "reports", element: <RoleRoute allowedRoles={["ADMIN"]}><ReportsPage /></RoleRoute> },
       {
         index: true,
         element: <DashboardPage />,
@@ -47,6 +74,15 @@ const router = createBrowserRouter([
             ]}
           >
             <ClinicsPage />
+          </RoleRoute>
+        ),
+      },
+
+      {
+        path: "clinics/:id/administradores",
+        element: (
+          <RoleRoute allowedRoles={["SUPERADMIN"]}>
+            <ClinicAdministratorsPage />
           </RoleRoute>
         ),
       },
@@ -138,16 +174,13 @@ const router = createBrowserRouter([
        */
       {
         path: "settings",
-
+        element: <ClinicSettingsEntry />,
+      },
+      {
+        path: "odontologos",
         element: (
-          <RoleRoute
-            allowedRoles={[
-              "ADMIN",
-            ]}
-          >
-            <ClinicSettingsPage
-              isOwnClinic
-            />
+          <RoleRoute allowedRoles={["ADMIN"]}>
+            <DentistsPage />
           </RoleRoute>
         ),
       },

@@ -276,6 +276,8 @@ model licencias {
   periodo_gracia_hasta DateTime? @db.Date
   ultima_validacion    DateTime? @db.Timestamptz(6)
   referencia_pago      String?  @db.VarChar(150)
+  cuota_gtq            Decimal? @db.Decimal(12, 2)
+  pagada_en            DateTime? @db.Timestamptz(6)
   fecha_creacion       DateTime  @default(now()) @db.Timestamptz(6)
   fecha_actualizacion  DateTime  @default(now()) @db.Timestamptz(6)
 
@@ -416,6 +418,7 @@ model pacientes {
 
 /// This table contains check constraints and requires additional setup for migrations. Visit [https://pris.ly/d/check-constraints](https://pris.ly/d/check-constraints) for more info.
 model pagos {
+  clave_idempotencia String? @db.Uuid
   id_pago           BigInt   @id @default(autoincrement())
   id_clinica        BigInt
   id_paciente       BigInt
@@ -437,6 +440,7 @@ model pagos {
 
   @@index([id_paciente, fecha(sort: Desc)], map: "ix_pagos_paciente_fecha")
   @@index([id_plan], map: "ix_pagos_plan")
+  @@unique([id_clinica, clave_idempotencia], map: "uq_pagos_clinica_clave")
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit [https://pris.ly/d/check-constraints](https://pris.ly/d/check-constraints) for more info.
@@ -529,6 +533,7 @@ model recetas {
   id_consulta            BigInt
   id_paciente            BigInt
   id_odontologo          BigInt
+  clave_idempotencia     String? @db.Uuid
   fecha                  DateTime @default(now()) @db.Timestamptz(6)
   indicaciones_generales String?
   proxima_cita            DateTime? @db.Timestamptz(6)
@@ -540,6 +545,7 @@ model recetas {
 
   @@unique([id_clinica, id_receta], map: "uq_recetas_clinica_receta")
   @@index([id_paciente, fecha(sort: Desc)], map: "ix_recetas_paciente_fecha")
+  @@unique([id_clinica, clave_idempotencia], map: "uq_recetas_clinica_clave")
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit [https://pris.ly/d/check-constraints](https://pris.ly/d/check-constraints) for more info.
@@ -678,6 +684,11 @@ model usuarios {
   apellidos                                      String   @db.VarChar(100)
   correo                                         String?  @db.VarChar(150)
   contrasena_hash                                String?  @db.VarChar(255)
+  invitacion_hash                                String?  @unique(map: "uq_usuarios_invitacion_hash") @db.VarChar(64)
+  invitacion_expira_en                            DateTime? @db.Timestamptz(6)
+  restablecimiento_hash                          String?  @unique(map: "uq_usuarios_restablecimiento_hash") @db.VarChar(64)
+  restablecimiento_expira_en                      DateTime? @db.Timestamptz(6)
+  version_sesion                                 Int      @default(0)
   telefono                                       String?  @db.VarChar(30)
   estado                                         String   @default("ACTIVO") @db.VarChar(20)
   ultimo_acceso                                  DateTime? @db.Timestamptz(6)

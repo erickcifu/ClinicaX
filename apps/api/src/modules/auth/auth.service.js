@@ -199,6 +199,7 @@ export async function login(data) {
         user.id_clinica.toString(),
 
       roles: roleCodes,
+      sessionVersion: user.version_sesion,
     },
 
     process.env.JWT_SECRET,

@@ -1,0 +1,116 @@
+[
+  {
+    "archivo": "apps/api/src/modules/reports/reports.controller.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "5c429c0c539cab2d00c4c30d0242224da016cab12197015d3293d87ff4c6d1fd"
+  },
+  {
+    "archivo": "apps/api/src/modules/reports/reports.repository.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "4d89953b9af304e4ff6917ae86014206ffbe2b5967bbda2d6b747d31574a6cc7"
+  },
+  {
+    "archivo": "apps/api/src/modules/reports/reports.routes.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "4d64b516fe6af3d51b331c842f7351cdddd64fdc32812b93af2b0f1b91846a92"
+  },
+  {
+    "archivo": "apps/api/src/modules/reports/reports.schema.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "0cb743eedd9e701d5431e7b5eab2497e2212420e210655023cfe78907ce8c45d"
+  },
+  {
+    "archivo": "apps/api/src/modules/reports/reports.service.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "f1a71caaa98c700b1390f4188e05f6ce1fdf21d5cc1e2c7cddacb1f68f290fcd"
+  },
+  {
+    "archivo": "apps/web/src/features/reports/api/reports.api.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "dd56042642b079de4132a5ba0c7a7518aba5353ba65c3a3db900e229e2382751"
+  },
+  {
+    "archivo": "apps/web/src/features/reports/components/ReportsCharts.jsx",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "e7f1e50d456dc0f3c502edecf8018f41cd15f25a7ea431a0809427355f6537c4"
+  },
+  {
+    "archivo": "apps/web/src/features/reports/pages/ReportsPage.jsx",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "0356f8d052961643015bfae326fc502db3a26dde3063b96e1c9152cfefb1e9be"
+  },
+  {
+    "archivo": "apps/web/src/features/reports/utils/reports-format.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "d1477496b366d90b526b006fa29da795060af2cf88deb4465cf67a78abbca0e7"
+  },
+  {
+    "archivo": "apps/api/src/modules/dashboard/clinic-dashboard.controller.js",
+    "existia": true,
+    "sha256_antes": "8e8be6f16311169922862ba21a360d5447101b481f1febc515756dd9096bdc81",
+    "sha256_despues": "6ad240ce26672a7795b2e46c58df25e57f41abe4c43ff9a5ec73cdc6a49773bb"
+  },
+  {
+    "archivo": "apps/api/src/modules/dashboard/clinic-dashboard.repository.js",
+    "existia": true,
+    "sha256_antes": "15599e35853c190842b87fa00442802e66392039dd4123b254ac0c23690993de",
+    "sha256_despues": "cd668f1d838a4e59073ed763831eeae5d3e2ae4935428feda5464f7227e7f907"
+  },
+  {
+    "archivo": "apps/api/src/modules/dashboard/clinic-dashboard.service.js",
+    "existia": true,
+    "sha256_antes": "f9af3edaf77952a1c2271d9e3d17170ad713ba86bc2073fdf6290a02b72b4902",
+    "sha256_despues": "59631015d5d444734b68e2d3cb814887bd8c288272f08b91c255fce364f8ec94"
+  },
+  {
+    "archivo": "apps/web/src/features/dashboard/api/dashboard.api.js",
+    "existia": true,
+    "sha256_antes": "18ead3a76a0098aeec7845706f6e8a4a3d98fafa3701073913d4d183367c930e",
+    "sha256_despues": "a6c2eb874def145f74013f2bbd5c5c21c594976811719bc81b9ebc2ea6fff69c"
+  },
+  {
+    "archivo": "apps/web/src/features/dashboard/pages/ClinicDashboardPage.jsx",
+    "existia": true,
+    "sha256_antes": "9284bcaf98257cd4a974555171c3fa44e2bdd651d7458766822cde3188925f66",
+    "sha256_despues": "53d68ec4eec3379d4a3aa91f163a1bca538231ef8053b3a8125097b26b275429"
+  },
+  {
+    "archivo": "apps/api/src/app.js",
+    "existia": true,
+    "sha256_antes": "592196eeb1c0f69d2dff033546d440366364712976cd04bf173e09fb9e7c7d0d",
+    "sha256_despues": "f93c133bfa0f894b8221df5da049cb26f552addd56a3d515e41cf3314676032d"
+  },
+  {
+    "archivo": "apps/web/src/app/router/AppRouter.jsx",
+    "existia": true,
+    "sha256_antes": "918c7b54b580c2be9c84ab69a35dc95b6639183d2ba4facf93579e46e48bb5cc",
+    "sha256_despues": "0bffd0e5fac555d29c4d60d5eb84acdced202c4ecc37408ff602ddbbef550b7d"
+  },
+  {
+    "archivo": "apps/web/src/components/layout/AppShell.jsx",
+    "existia": true,
+    "sha256_antes": "1e9050a4b04e78640343f89954248b657a19ba619a1d8e980e5953fd2a9cd88d",
+    "sha256_despues": "2a4ed4e959e862fb0e0e5b41f22ee8ffc8542cce4ce000b6bce0f1ac2cd7815b"
+  },
+  {
+    "archivo": "apps/web/src/features/appointments/utils/appointment-status.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "108b758f0d384766ac57b32a27e23e1b49f759f78163f84b59fdd3614191ed91"
+  },
+  {
+    "archivo": "apps/web/src/features/appointments/components/ClinicCalendar.jsx",
+    "existia": true,
+    "sha256_antes": "d65a022b84f3fcca48d216336ce7fb17dbc6d9d6a07153a2a5141d0b8f2fe2ba",
+    "sha256_despues": "6aff170d85d7bc15aed2b164e42189b4562bd70183de95e66c1a2156cd005945"
+  }
+]

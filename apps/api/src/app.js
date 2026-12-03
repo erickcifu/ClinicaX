@@ -1,7 +1,9 @@
 import express from "express";
+import clinicReportsRoutes from "./modules/reports/reports.routes.js";
 import helmet from "helmet";
 import cors from "cors";
 import pinoHttp from "pino-http";
+import clinicDashboardRoutes from "./modules/dashboard/clinic-dashboard.routes.js";
 import clinicsRoutes from "./modules/clinics/clinics.routes.js";
 import myClinicRoutes from "./modules/clinics/my-clinic.routes.js";
 import healthRoutes from "./modules/health/health.routes.js";
@@ -16,11 +18,15 @@ import whatsAppRoutes from "./modules/whatsapp/whatsapp.routes.js";
 import { notFoundMiddleware } from "./middlewares/not-found.middleware.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
 
+import clinicTreatmentCatalogRoutes from "./modules/treatment-catalog/treatment-catalog.routes.js";
+
 const app = express();
 
 app.disable("x-powered-by");
 
-app.use(pinoHttp());
+app.use(pinoHttp({
+  redact: ["req.headers.authorization", "req.headers.cookie"],
+}));
 
 app.use(helmet());
 
@@ -60,6 +66,12 @@ app.use("/api/v1/whatsapp", whatsAppRoutes);
 // ===============================
 // Ruta no encontrada
 // ===============================
+
+app.use("/api/v1/dashboard/clinic", clinicDashboardRoutes);
+
+app.use("/api/v1/reports", clinicReportsRoutes);
+
+app.use("/api/v1/clinic-treatments", clinicTreatmentCatalogRoutes);
 
 app.use(notFoundMiddleware);
 

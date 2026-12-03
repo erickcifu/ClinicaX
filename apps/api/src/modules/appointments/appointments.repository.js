@@ -144,6 +144,8 @@ export async function findDentistForAppointment(
       estado:
         "ACTIVO",
 
+      invitacion_hash: null,
+
       fecha_eliminacion:
         null,
 
@@ -187,6 +189,8 @@ export async function findActiveDentists(
 
       estado:
         "ACTIVO",
+
+      invitacion_hash: null,
 
       fecha_eliminacion:
         null,

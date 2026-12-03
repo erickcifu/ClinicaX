@@ -16,9 +16,10 @@ export async function findClinicForUser(idClinica) {
 
 export async function findUserByEmail(
   idClinica,
-  correo
+  correo,
+  client = prisma
 ) {
-  return prisma.usuarios.findFirst({
+  return client.usuarios.findFirst({
     where: {
       id_clinica: idClinica,
       fecha_eliminacion: null,
@@ -56,10 +57,13 @@ export async function createUserWithRoles({
   correo,
   telefono,
   passwordHash,
+  invitation,
   roleIds,
 }) {
   return prisma.$transaction(
     async (tx) => {
+      if (await findUserByEmail(idClinica, correo, tx)) return null;
+
       const user =
         await tx.usuarios.create({
           data: {
@@ -69,6 +73,7 @@ export async function createUserWithRoles({
             correo,
             telefono: telefono || null,
             contrasena_hash: passwordHash,
+            ...invitation,
             estado: "ACTIVO",
           },
         });
@@ -93,7 +98,8 @@ export async function createUserWithRoles({
           },
         },
       });
-    }
+    },
+    { isolationLevel: "Serializable" }
   );
 }
 export async function findUsersByClinic(idClinica) {

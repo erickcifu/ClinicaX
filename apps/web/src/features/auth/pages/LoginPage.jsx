@@ -137,6 +137,18 @@ export default function LoginPage() {
               </Typography>
             </Box>
 
+            {location.state?.accountActivated && (
+              <Alert severity="success">
+                Cuenta activada. Inicia sesión con la contraseña que acabas de definir.
+              </Alert>
+            )}
+
+            {location.state?.passwordReset && (
+              <Alert severity="success">
+                Contraseña actualizada. Inicia sesión con tu nueva contraseña.
+              </Alert>
+            )}
+
             {errorMessage && (
               <Alert severity="error">
                 {errorMessage}

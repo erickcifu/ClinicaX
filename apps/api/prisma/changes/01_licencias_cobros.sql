@@ -1,0 +1,7 @@
+BEGIN;
+
+ALTER TABLE "licencias"
+  ADD COLUMN IF NOT EXISTS "cuota_gtq" DECIMAL(12, 2),
+  ADD COLUMN IF NOT EXISTS "pagada_en" TIMESTAMPTZ(6);
+
+COMMIT;

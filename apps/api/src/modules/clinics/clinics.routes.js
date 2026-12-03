@@ -21,6 +21,24 @@ import {
   authorizeRoles,
 } from "../../middlewares/authorization.middleware.js";
 
+import {
+  createLicenseController,
+  listLicensesController,
+  platformDashboardController,
+  recordLicensePaymentController,
+  updateLicenseFeeController,
+} from "./licenses/licenses.controller.js";
+
+import {
+  editClinicAdministratorController,
+  inviteClinicAdministratorController,
+  listClinicAdministratorsController,
+  resendClinicAdministratorInvitationController,
+  sendClinicAdministratorPasswordResetController,
+} from "../users/user-invitations.controller.js";
+
+import { platformClinicLogoRoutes } from "./logo/clinic-logo.routes.js";
+
 const router = Router();
 
 router.use(
@@ -28,9 +46,27 @@ router.use(
   authorizeRoles("SUPERADMIN")
 );
 
+router.use("/:id/logo", platformClinicLogoRoutes);
+
 router.get("/", listClinicsController);
 
 router.post("/", createClinicController);
+
+router.get("/dashboard", platformDashboardController);
+
+router.get("/:id/administradores", listClinicAdministratorsController);
+router.post("/:id/administradores", inviteClinicAdministratorController);
+router.patch("/:id/administradores/:idUsuario", editClinicAdministratorController);
+router.post(
+  "/:id/administradores/:idUsuario/restablecimiento",
+  sendClinicAdministratorPasswordResetController
+);
+router.post("/:id/administradores/:idUsuario/invitacion", resendClinicAdministratorInvitationController);
+
+router.get("/:id/licencias", listLicensesController);
+router.post("/:id/licencias", createLicenseController);
+router.patch("/:id/licencias/:licenseId/cuota", updateLicenseFeeController);
+router.patch("/:id/licencias/:licenseId/pago", recordLicensePaymentController);
 
 router.patch(
   "/:id/status",

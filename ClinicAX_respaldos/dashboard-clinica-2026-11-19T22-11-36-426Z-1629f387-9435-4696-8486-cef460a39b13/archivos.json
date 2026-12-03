@@ -1,0 +1,38 @@
+[
+  {
+    "archivo": "apps/api/src/app.js",
+    "creado": false
+  },
+  {
+    "archivo": "apps/web/src/pages/DashboardPage.jsx",
+    "creado": false
+  },
+  {
+    "archivo": "apps/api/src/modules/dashboard/clinic-dashboard.routes.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/api/src/modules/dashboard/clinic-dashboard.repository.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/api/src/modules/dashboard/clinic-dashboard.controller.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/api/src/modules/dashboard/clinic-dashboard.service.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/web/src/features/dashboard/pages/ClinicDashboardPage.jsx",
+    "creado": true
+  },
+  {
+    "archivo": "apps/web/src/features/dashboard/api/dashboard.api.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/web/src/features/dashboard/utils/dashboard-format.js",
+    "creado": true
+  }
+]

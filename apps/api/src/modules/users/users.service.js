@@ -43,8 +43,17 @@ function formatUser(user) {
 
 export async function registerUser(
   data,
-  idClinica
+  idClinica,
+  invitation
 ) {
+  const invitationRoles = ["ADMIN", "ODONTOLOGO", "RECEPCION", "ASISTENTE"];
+  if (!invitation && data.roles.some((role) => invitationRoles.includes(role))) {
+    const error = new Error("Usa el alta por invitación para activar esta cuenta");
+    error.statusCode = 400;
+    error.code = data.roles.includes("ODONTOLOGO") ? "DENTIST_INVITATION_REQUIRED" : "STAFF_INVITATION_REQUIRED";
+    throw error;
+  }
+
   const forbiddenRoles =
     data.roles.filter((role) =>
       PLATFORM_ROLE_CODES.includes(
@@ -137,30 +146,39 @@ export async function registerUser(
     throw error;
   }
 
-  const passwordHash =
-    await argon2.hash(
-      data.contrasena,
-      {
-        type: argon2.argon2id,
-      }
-    );
+  const passwordHash = invitation
+    ? null
+    : await argon2.hash(data.contrasena, { type: argon2.argon2id });
 
-  const user =
-    await createUserWithRoles({
+  try {
+    const user = await createUserWithRoles({
       idClinica,
       nombres: data.nombres,
       apellidos: data.apellidos,
       correo: data.correo,
       telefono: data.telefono,
       passwordHash,
-
-      roleIds:
-        roles.map(
-          (role) => role.id_rol
-        ),
+      invitation,
+      roleIds: roles.map((role) => role.id_rol),
     });
 
-  return formatUser(user);
+    if (!user) {
+      const error = new Error("Ya existe un usuario con este correo en la clínica");
+      error.statusCode = 409;
+      error.code = "USER_EMAIL_EXISTS";
+      throw error;
+    }
+
+    return formatUser(user);
+  } catch (error) {
+    if (error.code === "P2002" || error.code === "P2034") {
+      const conflict = new Error("El correo ya está registrado o hubo un alta simultánea. Actualiza la lista");
+      conflict.statusCode = 409;
+      conflict.code = "USER_REGISTRATION_CONFLICT";
+      throw conflict;
+    }
+    throw error;
+  }
 }
 export async function getUsersByClinic(idClinica) {
   const clinic =

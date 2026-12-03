@@ -13,22 +13,26 @@ import {
   MenuItem,
   Select,
   Stack,
+  TextField,
   Typography,
 } from "@mui/material";
 
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import {
   useEffect,
+  useId,
   useMemo,
   useState,
 } from "react";
 
 import {
   useMutation,
+  useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
 
 import {
+  getAppointmentDentists,
   updateAppointment,
 } from "../api/appointments.api.js";
 
@@ -137,6 +141,27 @@ function formatDateTime(value) {
   ).format(
     new Date(value)
   );
+}
+
+function toLocalDateTimeInput(value) {
+  if (!value) return "";
+
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Guatemala",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(new Date(value));
+  const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+
+  return `${values.year}-${values.month}-${values.day}T${values.hour}:${values.minute}`;
+}
+
+function toGuatemalaTimestamp(value) {
+  return value ? Date.parse(`${value}:00-06:00`) : NaN;
 }
 
 
@@ -283,6 +308,12 @@ export default function AppointmentDetailDialog({
   ] =
     useState("");
 
+  const [selectedDentistId, setSelectedDentistId] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
+  const [start, setStart] = useState("");
+  const [end, setEnd] = useState("");
+  const dentistLabelId = useId();
+
   useEffect(() => {
     if (
       open &&
@@ -293,11 +324,18 @@ export default function AppointmentDetailDialog({
       );
 
       setErrorMessage("");
+      setSelectedDentistId(String(appointment.id_odontologo));
+      setStart(toLocalDateTimeInput(appointment.fecha_hora_inicio));
+      setEnd(toLocalDateTimeInput(appointment.fecha_hora_fin));
     }
   }, [
     open,
     appointment,
   ]);
+
+  useEffect(() => {
+    setSuccessMessage("");
+  }, [open, appointment?.id_cita]);
 
 
   /*
@@ -314,6 +352,23 @@ export default function AppointmentDetailDialog({
         ),
       [user]
     );
+
+  const canReassign =
+    userRoles.some((role) => ["ADMIN", "RECEPCION"].includes(role)) &&
+    ["PROGRAMADA", "CONFIRMADA", "EN_ESPERA"].includes(appointment?.estado) &&
+    !appointment?.consulta;
+
+  const dentistsQuery = useQuery({
+    queryKey: ["appointment-dentists", user?.id_clinica],
+    queryFn: getAppointmentDentists,
+    enabled: open && canReassign,
+    refetchOnMount: "always",
+  });
+
+  const availableDentists = dentistsQuery.data ?? [];
+  const selectedDentist = availableDentists.find(
+    (dentist) => String(dentist.id_usuario) === selectedDentistId
+  );
 
 
   /*
@@ -395,19 +450,17 @@ export default function AppointmentDetailDialog({
   const mutation =
     useMutation({
       mutationFn:
-        async () => {
+        async (changes) => {
           return updateAppointment(
             appointment.id_cita,
-            {
-              estado:
-                selectedState,
-            }
+            changes
           );
         },
 
       onSuccess:
         async (
-          updatedAppointment
+          updatedAppointment,
+          changes
         ) => {
           await queryClient.invalidateQueries({
             queryKey: [
@@ -416,6 +469,13 @@ export default function AppointmentDetailDialog({
           });
 
           setErrorMessage("");
+          setSelectedState(updatedAppointment.estado);
+          setSelectedDentistId(String(updatedAppointment.id_odontologo));
+          setStart(toLocalDateTimeInput(updatedAppointment.fecha_hora_inicio));
+          setEnd(toLocalDateTimeInput(updatedAppointment.fecha_hora_fin));
+          setSuccessMessage(
+            changes.id_odontologo ? "Odontólogo y horario guardados correctamente." : ""
+          );
 
           onAppointmentUpdated?.(
             updatedAppointment
@@ -430,14 +490,46 @@ export default function AppointmentDetailDialog({
               ?.data
               ?.error
               ?.message ||
-              "No fue posible cambiar el estado de la cita"
+              "No fue posible actualizar la cita"
           );
+          setSuccessMessage("");
 
           setSelectedState(
             appointment.estado
           );
         },
     });
+
+  const startTimestamp = toGuatemalaTimestamp(start);
+  const endTimestamp = toGuatemalaTimestamp(end);
+  const rangeIsValid =
+    Number.isFinite(startTimestamp) &&
+    Number.isFinite(endTimestamp) &&
+    endTimestamp > startTimestamp;
+  const scheduleChanged =
+    start !== toLocalDateTimeInput(appointment?.fecha_hora_inicio) ||
+    end !== toLocalDateTimeInput(appointment?.fecha_hora_fin);
+  const dentistChanged = selectedDentistId !== String(appointment?.id_odontologo);
+  const canSaveSchedule =
+    canReassign &&
+    selectedDentist &&
+    rangeIsValid &&
+    (scheduleChanged || dentistChanged) &&
+    !mutation.isPending &&
+    !dentistsQuery.isFetching &&
+    !dentistsQuery.isError;
+
+  function handleSaveSchedule(event) {
+    event.preventDefault();
+    if (!canSaveSchedule) return;
+
+    const changes = { id_odontologo: selectedDentistId };
+    if (scheduleChanged) {
+      changes.fecha_hora_inicio = new Date(startTimestamp).toISOString();
+      changes.fecha_hora_fin = new Date(endTimestamp).toISOString();
+    }
+    mutation.mutate(changes);
+  }
 
 
   if (!appointment) {
@@ -522,6 +614,10 @@ export default function AppointmentDetailDialog({
             <Alert severity="error">
               {errorMessage}
             </Alert>
+          )}
+
+          {successMessage && (
+            <Alert severity="success">{successMessage}</Alert>
           )}
 
 
@@ -610,6 +706,105 @@ export default function AppointmentDetailDialog({
             </Typography>
           </Box>
 
+
+          {canReassign && (
+            <Stack component="form" spacing={1.5} onSubmit={handleSaveSchedule}>
+              {dentistsQuery.isError && (
+                <Alert
+                  severity="error"
+                  action={
+                    <Button color="inherit" onClick={() => dentistsQuery.refetch()}>
+                      Reintentar
+                    </Button>
+                  }
+                >
+                  No fue posible cargar los odontólogos disponibles.
+                </Alert>
+              )}
+              {dentistsQuery.isFetching && (
+                <Typography variant="body2" color="text.secondary" role="status">
+                  Cargando odontólogos...
+                </Typography>
+              )}
+              {dentistsQuery.isSuccess && !dentistsQuery.isFetching && availableDentists.length === 0 && (
+                <Alert severity="info">
+                  No hay odontólogos activos para programar esta cita.
+                </Alert>
+              )}
+              <FormControl size="small" fullWidth>
+                <InputLabel id={dentistLabelId}>Odontólogo para la cita</InputLabel>
+                <Select
+                  labelId={dentistLabelId}
+                  label="Odontólogo para la cita"
+                  value={selectedDentist ? selectedDentistId : ""}
+                  onChange={(event) => {
+                    setSelectedDentistId(String(event.target.value));
+                    setErrorMessage("");
+                    setSuccessMessage("");
+                  }}
+                  disabled={
+                    mutation.isPending ||
+                    dentistsQuery.isFetching ||
+                    dentistsQuery.isError ||
+                    availableDentists.length === 0
+                  }
+                >
+                  {availableDentists.map((dentist) => (
+                    <MenuItem key={dentist.id_usuario} value={String(dentist.id_usuario)}>
+                      {dentist.nombres} {dentist.apellidos}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
+                <TextField
+                  label="Fecha y hora de inicio"
+                  type="datetime-local"
+                  size="small"
+                  value={start}
+                  onChange={(event) => {
+                    setStart(event.target.value);
+                    setErrorMessage("");
+                    setSuccessMessage("");
+                  }}
+                  required
+                  fullWidth
+                  disabled={mutation.isPending}
+                  slotProps={{ inputLabel: { shrink: true } }}
+                  helperText="Hora de Guatemala"
+                />
+                <TextField
+                  label="Fecha y hora de finalización"
+                  type="datetime-local"
+                  size="small"
+                  value={end}
+                  onChange={(event) => {
+                    setEnd(event.target.value);
+                    setErrorMessage("");
+                    setSuccessMessage("");
+                  }}
+                  required
+                  fullWidth
+                  disabled={mutation.isPending}
+                  slotProps={{ inputLabel: { shrink: true } }}
+                  error={Boolean(start && end && !rangeIsValid)}
+                  helperText={
+                    start && end && !rangeIsValid
+                      ? "La finalización debe ser posterior al inicio."
+                      : "Hora de Guatemala"
+                  }
+                />
+              </Stack>
+              <Button
+                type="submit"
+                variant="contained"
+                disabled={!canSaveSchedule}
+                sx={{ alignSelf: { xs: "stretch", sm: "flex-end" } }}
+              >
+                {mutation.isPending ? "Guardando..." : "Guardar odontólogo y horario"}
+              </Button>
+            </Stack>
+          )}
 
           {appointment.motivo && (
             <Box>
@@ -741,7 +936,7 @@ export default function AppointmentDetailDialog({
                     mutation.isPending
                   }
                   onClick={() =>
-                    mutation.mutate()
+                    mutation.mutate({ estado: selectedState })
                   }
                   sx={{
                     whiteSpace:
