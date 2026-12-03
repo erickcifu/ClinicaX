@@ -27,9 +27,9 @@ Sistema de gestión odontológica multi-clínica.
 - [x] Autenticación
 - [x] Usuarios
 - [x] Pacientes
-- [ ] Agenda
-- [ ] Expedientes
-- [ ] Odontograma
-- [ ] Tratamientos
-- [ ] Pagos
+- [x] Agenda
+- [x] Expedientes
+- [x] Odontograma
+- [x] Tratamientos
+- [x] Pagos
 - [ ] Inventario
