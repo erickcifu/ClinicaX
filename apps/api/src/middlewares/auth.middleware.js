@@ -96,6 +96,7 @@ export async function authenticateToken(
           apellidos: true,
           correo: true,
           estado: true,
+          version_sesion: true,
 
           clinicas: {
             select: {
@@ -131,6 +132,13 @@ export async function authenticateToken(
 
       throw error;
     };
+    if ((payload.sessionVersion ?? 0) !== user.version_sesion) {
+      const error = new Error("Tu sesión expiró. Vuelve a iniciar sesión");
+      error.statusCode = 401;
+      error.code = "SESSION_REVOKED";
+      throw error;
+    }
+
     const activeRoles =
       user.usuario_roles
         .filter(

@@ -9,7 +9,15 @@ import {
   authenticateToken,
 } from "../../middlewares/auth.middleware.js";
 
+import {
+  activateInvitedUserController,
+  resetStaffPasswordController,
+} from "../users/user-invitations.controller.js";
+
 const router = Router();
+
+router.post("/activar-cuenta", activateInvitedUserController);
+router.post("/restablecer-contrasena", resetStaffPasswordController);
 
 router.post(
   "/login",

@@ -1,0 +1,34 @@
+[
+  {
+    "archivo": "apps/api/src/modules/patients/payments/payments.routes.js",
+    "creado": false
+  },
+  {
+    "archivo": "apps/web/src/features/patients/api/payments.api.js",
+    "creado": false
+  },
+  {
+    "archivo": "apps/web/src/features/patients/components/PatientPaymentsPanel.jsx",
+    "creado": false
+  },
+  {
+    "archivo": "apps/api/src/modules/patients/payments/payment-receipts.controller.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/api/src/modules/patients/payments/payment-receipts.repository.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/api/src/modules/patients/payments/payment-receipts.service.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/web/src/features/patients/utils/payment-receipt.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/web/src/features/patients/components/PaymentReceiptDialog.jsx",
+    "creado": true
+  }
+]

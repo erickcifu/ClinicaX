@@ -18,6 +18,8 @@ import SyncAltIcon
 import SettingsIcon
   from "@mui/icons-material/Settings";
 
+import PersonAddOutlinedIcon from "@mui/icons-material/PersonAddOutlined";
+
 import {
   useNavigate,
 } from "react-router-dom";
@@ -136,6 +138,14 @@ export default function ClinicCard({
           }
         >
           Configuración
+        </Button>
+
+        <Button
+          size="small"
+          startIcon={<PersonAddOutlinedIcon />}
+          onClick={() => navigate(`/clinics/${clinic.id_clinica}/administradores`)}
+        >
+          Administradores
         </Button>
       </CardActions>
     </Card>

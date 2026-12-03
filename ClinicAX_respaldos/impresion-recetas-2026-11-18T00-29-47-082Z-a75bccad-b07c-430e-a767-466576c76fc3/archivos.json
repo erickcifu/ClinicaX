@@ -1,0 +1,74 @@
+[
+  {
+    "archivo": "apps/api/prisma/schema.prisma",
+    "creado": false
+  },
+  {
+    "archivo": "apps/api/src/modules/patients/patients.routes.js",
+    "creado": false
+  },
+  {
+    "archivo": "apps/web/src/features/patients/components/ConsultationDetailDialog.jsx",
+    "creado": false
+  },
+  {
+    "archivo": "apps/web/src/features/patients/utils/payment-receipt.js",
+    "creado": false
+  },
+  {
+    "archivo": "apps/web/src/features/patients/components/PaymentReceiptDialog.jsx",
+    "creado": false
+  },
+  {
+    "archivo": "apps/api/src/modules/patients/prescriptions/prescriptions.routes.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/api/src/modules/patients/prescriptions/prescriptions.schema.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/api/src/modules/patients/prescriptions/prescriptions.controller.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/api/src/modules/patients/prescriptions/prescriptions.service.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/api/src/modules/patients/prescriptions/prescriptions.repository.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/web/src/features/patients/components/PrescriptionPrintDialog.jsx",
+    "creado": true
+  },
+  {
+    "archivo": "apps/web/src/features/patients/components/PrintFormatSelect.jsx",
+    "creado": true
+  },
+  {
+    "archivo": "apps/web/src/features/patients/components/ConsultationPrescriptionsPanel.jsx",
+    "creado": true
+  },
+  {
+    "archivo": "apps/web/src/features/patients/api/prescriptions.api.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/web/src/features/patients/utils/prescription-form.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/web/src/features/patients/utils/document-print.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/web/src/features/patients/utils/prescription-print.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/api/prisma/changes/05_recetas_pacientes.sql",
+    "creado": true
+  }
+]

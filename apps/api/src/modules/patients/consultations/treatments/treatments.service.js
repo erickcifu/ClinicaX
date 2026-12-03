@@ -126,6 +126,13 @@ function formatRecord(
   return {
     ...record,
 
+    ...(record.plan_tratamiento_detalle && {
+      plan_tratamiento_detalle: {
+        ...record.plan_tratamiento_detalle,
+        id_plan_detalle: record.plan_tratamiento_detalle.id_plan_detalle.toString(),
+      },
+    }),
+
     id_registro_tratamiento:
       record
         .id_registro_tratamiento

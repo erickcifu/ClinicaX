@@ -38,6 +38,7 @@ import CreateVitalSignsDialog from "./CreateVitalSignsDialog.jsx";
 import OdontogramDialog from "./odontogram/OdontogramDialog.jsx";
 
 import TreatmentRecordsPanel from "./TreatmentRecordsPanel.jsx";
+import ConsultationPrescriptionsPanel from "./ConsultationPrescriptionsPanel.jsx";
 
 /*
  * =====================================================
@@ -917,6 +918,7 @@ export default function ConsultationDetailDialog({
               canModify
             }
           />
+          {open && consultation && !isError && <ConsultationPrescriptionsPanel patientId={patientId} consultationId={consultationId} />}
         </DialogContent>
 
 

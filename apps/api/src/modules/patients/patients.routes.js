@@ -43,6 +43,12 @@ import {
   updateTreatmentRecordController,
 } from "./consultations/treatments/treatments.controller.js";
 
+import patientPaymentsRoutes from "./payments/payments.routes.js";
+
+import prescriptionsRoutes from "./prescriptions/prescriptions.routes.js";
+
+import documentsRoutes from "./documents/documents.routes.js";
+
 import {
   authenticateToken,
 } from "../../middlewares/auth.middleware.js";
@@ -98,6 +104,17 @@ router.post(
   createPatientController
 );
 
+/*
+ * =====================================================
+ * DOCUMENTOS DEL PACIENTE
+ * =====================================================
+ *
+ * Estas rutas son específicas y deben registrarse antes
+ * de las rutas genéricas /:id.
+ */
+router.use(patientPaymentsRoutes);
+router.use(documentsRoutes);
+router.use(prescriptionsRoutes);
 
 /*
  * =====================================================

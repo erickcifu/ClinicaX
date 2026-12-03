@@ -124,6 +124,7 @@ export function AuthProvider({ children }) {
       user,
       isLoading,
       isAuthenticated: Boolean(user),
+      isPlatformUser: Boolean(user?.roles?.some((role) => role.codigo === "SUPERADMIN")),
       login,
       logout,
     }),

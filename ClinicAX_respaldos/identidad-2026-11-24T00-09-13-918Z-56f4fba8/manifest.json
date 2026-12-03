@@ -1,0 +1,134 @@
+[
+  {
+    "archivo": "apps/web/src/features/patients/utils/prescription-print.js",
+    "existia": true,
+    "sha256_antes": "9348a7a230ca8e44c6edf0738b04e3314f0ad4415941245d9200359c3c5d48f2",
+    "sha256_despues": "030cea73673bd84ea7fc44d9b182057e356eeda43bf80edea3eec006aa0852a7"
+  },
+  {
+    "archivo": "apps/web/src/features/patients/utils/payment-receipt.js",
+    "existia": true,
+    "sha256_antes": "112d8486426d01005360223a47c1ef87e2e688839debc8afae13fff90927b0aa",
+    "sha256_despues": "19f0c53d682c5d27b4eb55631a7a19cc92a2deab18b10f20e8298ec4830393fc"
+  },
+  {
+    "archivo": "apps/web/src/features/patients/components/PaymentReceiptDialog.jsx",
+    "existia": true,
+    "sha256_antes": "778b428a7690808f7f0c91d11a552643a7bde718ce854975d96896e99d247bae",
+    "sha256_despues": "b4cab9676b9bcdda2ac2a473235791e58d4f74a77e80fe4a4f463fbd8095d666"
+  },
+  {
+    "archivo": "apps/web/src/features/patients/components/PrescriptionPrintDialog.jsx",
+    "existia": true,
+    "sha256_antes": "7a5f5db65fb74f3b71dde2652ae9a62e0d4e3c4d16603c5e2e37363aea195355",
+    "sha256_despues": "7d22b68bb09d8b68a6c54fbcf8899331b7ef5f576d0fddaae2aee1d9d9fe5db7"
+  },
+  {
+    "archivo": "apps/web/src/features/clinics/pages/ClinicSettingsPage.jsx",
+    "existia": true,
+    "sha256_antes": "2b01812f68c02eb00274699832226747310f5ff62c2e7232fdaab8126e5da106",
+    "sha256_despues": "eaf6062a90b51d13b66216d796ee6a3e4144b08e63eadfe35e756fded53a0b8f"
+  },
+  {
+    "archivo": "apps/api/src/modules/clinics/my-clinic.routes.js",
+    "existia": true,
+    "sha256_antes": "7c96ffa2c06a02c4db7ab5b66bbd73a00b5361daee96fe39e1137ac357498dfb",
+    "sha256_despues": "6a7de830bfd4168db27c45f50cb2605693b9309fa3bf9a877fa7ea22b3c6f637"
+  },
+  {
+    "archivo": "apps/api/src/modules/clinics/clinics.routes.js",
+    "existia": true,
+    "sha256_antes": "fe8fb45997dba395d438c345f9e754eb24c74a5a13bc33ea7803b8c0301c87a2",
+    "sha256_despues": "64dd239d35d3a5cd1b5838c45c3472f81174d5422cc3e6f620922818bf36da52"
+  },
+  {
+    "archivo": "apps/api/src/modules/clinics/settings/clinic-settings.service.js",
+    "existia": true,
+    "sha256_antes": "33e8dd7d6ee1eb2be57d6404d774fa383dd9c56f6fb49a72312500b8200d357b",
+    "sha256_despues": "86a55b27ae046390a1fc4462e6d388190efd2652337a14fef7c022a246d13fb0"
+  },
+  {
+    "archivo": "apps/api/src/modules/clinics/settings/clinic-settings.repository.js",
+    "existia": true,
+    "sha256_antes": "4abee822c6ad648b38a2171dd7e675d7c4e93bfc4cb58a4885a6f9dd7c073530",
+    "sha256_despues": "6d44120fc52260d64d957f875231afc783c933f01bf9679c533c88f396f0a637"
+  },
+  {
+    "archivo": "apps/api/src/modules/clinics/settings/my-clinic-settings.controller.js",
+    "existia": true,
+    "sha256_antes": "3286a349affa61973cfa7afe76bba4710a909211f75b53de743a8cf75363b769",
+    "sha256_despues": "0e45b930bc3f741d5c89415b5b3123fa65565b4e412281e0785852323e916894"
+  },
+  {
+    "archivo": "apps/api/src/modules/clinics/logo/clinic-logo.image.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "59d649eaf5b8862f6f17b6314076331ee97664d8f62c7e14d326e8762d081d40"
+  },
+  {
+    "archivo": "apps/api/src/modules/clinics/logo/clinic-logo.storage.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "85d126338ddd07f592106e3324b1633ec3e54e64ae684ffa05ab9d8d5986a779"
+  },
+  {
+    "archivo": "apps/api/src/modules/clinics/logo/clinic-logo.repository.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "cae2b5864d1c383d3978c945cfb3defec92cac73295f574009662888485fbd40"
+  },
+  {
+    "archivo": "apps/api/src/modules/clinics/logo/clinic-logo.routes.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "bd203063a2e86dcaab9c33ee6482eb15e8873951e920f911d1463dff82d97290"
+  },
+  {
+    "archivo": "apps/api/src/modules/clinics/logo/clinic-logo.service.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "33fbc24245a37a55a88c5feb1c3e00f30ef110cb9acd56371bf14301101574cf"
+  },
+  {
+    "archivo": "apps/web/src/features/clinics/hooks/useClinicLogo.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "bd3474c00932ab2af65ef7e8cebeed8ce2370435a36f1e976395cf60b1acb9f8"
+  },
+  {
+    "archivo": "apps/web/src/features/clinics/api/clinic-logo.api.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "bcc6d919c081baae9e16ab4ef936720e6e7b1dd77de19a6b4aacc24671cf0318"
+  },
+  {
+    "archivo": "apps/web/src/features/clinics/utils/clinic-logo.image.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "e5314134101c2414aad96657d4113cc7dfde382ac3000434ead32e77fa91c065"
+  },
+  {
+    "archivo": "apps/web/src/features/clinics/utils/clinic-logo-print.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "c834a487516b82e98c4899a8f70e41a72f28193d3ea27d8a796f6daec6cca604"
+  },
+  {
+    "archivo": "apps/web/src/features/clinics/components/ClinicLogo.jsx",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "a4a552329a4c6cf68521a326f2c170c5815b25ae91742cfc47ba6d0819315ad8"
+  },
+  {
+    "archivo": "apps/web/src/features/clinics/components/ClinicIdentityPanel.jsx",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "bc2b53e029de32e7228cb3e812141abb43b1cc42f319a4795c9bcaae5a7ac10e"
+  },
+  {
+    "archivo": "apps/web/src/components/layout/AppShell.jsx",
+    "existia": true,
+    "sha256_antes": "2a4ed4e959e862fb0e0e5b41f22ee8ffc8542cce4ce000b6bce0f1ac2cd7815b",
+    "sha256_despues": "7f3f84e9521afcd2e072909cc03a5eb81b22daa6d3e4222cab6582d03eaf430a"
+  }
+]

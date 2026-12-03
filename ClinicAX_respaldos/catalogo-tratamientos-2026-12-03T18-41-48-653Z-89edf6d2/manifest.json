@@ -1,0 +1,80 @@
+[
+  {
+    "archivo": "apps/api/src/modules/treatment-catalog/treatment-catalog.controller.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "e4f634b6412f6c9736196bf5b4a2e4605cf29d6cbbe4b25c1ab9b77460b85c25"
+  },
+  {
+    "archivo": "apps/api/src/modules/treatment-catalog/treatment-catalog.format.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "84e7ac3628ea5ea8c6c16f328be01b063ec7988b5c103fa085bb0a594f6d9980"
+  },
+  {
+    "archivo": "apps/api/src/modules/treatment-catalog/treatment-catalog.repository.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "166eb56a65fa5714004cedf38367a24915f62057f24b4c35a3dc5eda5905cc81"
+  },
+  {
+    "archivo": "apps/api/src/modules/treatment-catalog/treatment-catalog.routes.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "1c278a1f96576ca4dc9fd89b3ab1012de1040ea7a2e4d9ccb8c05f52217cd754"
+  },
+  {
+    "archivo": "apps/api/src/modules/treatment-catalog/treatment-catalog.schema.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "c4431f6d0ba4d8045991f62108eda6451b9636c43d2e7f52555396f387580cd5"
+  },
+  {
+    "archivo": "apps/api/src/modules/treatment-catalog/treatment-catalog.service.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "55f56014a4a5e43110c416ea685ea80f7dcab2535affc12d938e7b6f5400986f"
+  },
+  {
+    "archivo": "apps/web/src/features/treatment-catalog/api/treatment-catalog.api.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "2b472df68a2b2f567d1259c41a5412c053ff5cede49ff69d0a1fe302753a0833"
+  },
+  {
+    "archivo": "apps/web/src/features/treatment-catalog/components/CatalogTreatmentDialog.jsx",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "7ada9ba80e9c018d9aed197c0d2dea90470bcd25686ed2f1f4676a3985a5590f"
+  },
+  {
+    "archivo": "apps/web/src/features/treatment-catalog/pages/TreatmentCatalogPage.jsx",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "5f3bd16d1f3dfca9f2892fdbd6228ba1194f5490e5bdcfb546bf96938952991f"
+  },
+  {
+    "archivo": "apps/web/src/features/treatment-catalog/utils/treatment-catalog-form.js",
+    "existia": false,
+    "sha256_antes": null,
+    "sha256_despues": "a1302cc5af90d06c4e93fba6669af67d6c5d4f9250871acd9029859f12fa5cc2"
+  },
+  {
+    "archivo": "apps/api/src/app.js",
+    "existia": true,
+    "sha256_antes": "f93c133bfa0f894b8221df5da049cb26f552addd56a3d515e41cf3314676032d",
+    "sha256_despues": "9d5187c53f93a54480bddabd54ba40749f05c8f0b883d378a1869688d80637a8"
+  },
+  {
+    "archivo": "apps/web/src/app/router/AppRouter.jsx",
+    "existia": true,
+    "sha256_antes": "0bffd0e5fac555d29c4d60d5eb84acdced202c4ecc37408ff602ddbbef550b7d",
+    "sha256_despues": "89fa6e44ae3375e5587a66c1ba7796ac1646e766f4e92191449e3062dcf34f71"
+  },
+  {
+    "archivo": "apps/web/src/components/layout/AppShell.jsx",
+    "existia": true,
+    "sha256_antes": "7f3f84e9521afcd2e072909cc03a5eb81b22daa6d3e4222cab6582d03eaf430a",
+    "sha256_despues": "3a1f0c761383480e6c5e78dd56daa3cbd192f98f62b75a835e59852256714c4d"
+  }
+]

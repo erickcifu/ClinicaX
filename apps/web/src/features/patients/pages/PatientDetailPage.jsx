@@ -38,10 +38,18 @@ import MedicalHistoryPanel
   from "../components/MedicalHistoryPanel.jsx";
 
 import DentalHistoryPanel
-  from "../components/DentalHistoryPanel.jsx";  
+  from "../components/DentalHistoryPanel.jsx";
 
 import ConsultationsPanel
   from "../components/ConsultationsPanel.jsx";
+
+import ConsultationRecordsPanel
+  from "../components/ConsultationRecordsPanel.jsx";
+
+import PatientPaymentsPanel from "../components/PatientPaymentsPanel.jsx";
+
+import DocumentsPanel
+  from "../components/DocumentsPanel.jsx";
 
 import {
   useAuth,
@@ -200,25 +208,28 @@ export default function PatientDetailPage() {
       (role) => role.codigo
     ) || [];
 
-    const canCreateConsultation =
-      roleCodes.includes(
-        "ODONTOLOGO"
-      );
+  // ClinicAX: permisos del expediente por rol (recepcion-v1).
+  const canViewPatient = roleCodes.some((role) =>
+    ["ADMIN", "RECEPCION", "ODONTOLOGO", "ASISTENTE"].includes(role)
+  );
+  const canReadClinicalHistory = roleCodes.some((role) =>
+    ["ADMIN", "ODONTOLOGO", "ASISTENTE"].includes(role)
+  );
+  const canReadConsultationRecords = canReadClinicalHistory;
+  const canCreateConsultation = roleCodes.includes("ODONTOLOGO");
 
-  /*
-   * Por ahora pueden modificar
-   * la historia médica:
-   *
-   * ADMIN
-   * ODONTOLOGO
-   */
-  const canEditMedicalHistory =
-    roleCodes.includes("ADMIN") ||
-    roleCodes.includes("ODONTOLOGO");
+  const canEditMedicalHistory = roleCodes.includes("ADMIN") || roleCodes.includes("ODONTOLOGO");
+  const canEditDentalHistory = roleCodes.includes("ADMIN") || roleCodes.includes("ODONTOLOGO");
+  const canEditDocuments = roleCodes.includes("ADMIN") || roleCodes.includes("ODONTOLOGO");
 
-  const canEditDentalHistory =
-    roleCodes.includes("ADMIN") ||
-    roleCodes.includes("ODONTOLOGO");
+  // Los valores explícitos conservan la pestaña y la consulta seleccionadas.
+  // ClinicAX: pagos del paciente (pagos-v1).
+  const canManagePayments = roleCodes.some((role) => ["ADMIN", "RECEPCION"].includes(role));
+  const visibleTabIds = [
+    ...(canReadClinicalHistory ? [0, 1, 2, 3, 4, 5, 6] : [0]),
+    ...(canManagePayments ? [7] : []),
+  ];
+  const selectedTab = visibleTabIds.includes(activeTab) ? activeTab : 0;
 
 
   /*
@@ -231,22 +242,26 @@ export default function PatientDetailPage() {
     isError,
     error,
   } = useQuery({
-    queryKey: [
-      "patient",
-      id,
-    ],
+    queryKey: ["patient", id, user?.id_clinica, user?.id_usuario],
 
     queryFn: () =>
       getPatient(id),
 
-    enabled:
-      Boolean(id),
+    enabled: Boolean(id) && canViewPatient,
   });
 
 
   /*
    * Pantalla mientras carga.
    */
+  if (!canViewPatient) {
+    return (
+      <Alert severity="warning">
+        No tienes permiso para consultar los expedientes de la clínica.
+      </Alert>
+    );
+  }
+
   if (isLoading) {
     return (
       <Box
@@ -321,9 +336,6 @@ export default function PatientDetailPage() {
 
       {/*
        * ENCABEZADO DEL PACIENTE
-       *
-       * Mario Gonzalez Perez     Activo
-       * Expediente PAC-001-000002
        */}
       <Stack
         direction={{
@@ -418,9 +430,7 @@ export default function PatientDetailPage() {
           }}
         >
           <Tabs
-            value={
-              activeTab
-            }
+            value={selectedTab}
 
             onChange={(
               event,
@@ -477,33 +487,21 @@ export default function PatientDetailPage() {
                 },
             }}
           >
-            <Tab
-              label="General"
-            />
+            <Tab value={0} label="General" />
 
-            <Tab
-              label="Historia médica"
-            />
+            {canReadClinicalHistory && (<Tab value={1} label="Historia médica" />)}
 
-            <Tab
-              label="Historia odontológica"
-            />
+            {canReadClinicalHistory && (<Tab value={2} label="Historia odontológica" />)}
 
-            <Tab
-              label="Consultas"
-            />
+            {canReadClinicalHistory && (<Tab value={3} label="Consultas" />)}
 
-            <Tab
-              label="Odontograma"
-            />
+            {canReadClinicalHistory && (<Tab value={4} label="Odontograma" />)}
 
-            <Tab
-              label="Tratamientos"
-            />
+            {canReadClinicalHistory && (<Tab value={5} label="Tratamientos" />)}
 
-            <Tab
-              label="Documentos"
-            />
+            {canReadClinicalHistory && (<Tab value={6} label="Documentos" />)}
+
+            {canManagePayments && (<Tab value={7} label="Pagos" />)}
           </Tabs>
         </Card>
       </Box>
@@ -515,7 +513,7 @@ export default function PatientDetailPage() {
        * INFORMACIÓN GENERAL
        * =====================================================
        */}
-      {activeTab === 0 && (
+      {selectedTab === 0 && (
         <Card
           variant="outlined"
           sx={{
@@ -734,7 +732,7 @@ export default function PatientDetailPage() {
        * sexo
        * permisos
        */}
-      {activeTab === 1 && (
+      {canReadClinicalHistory && selectedTab === 1 && (
         <MedicalHistoryPanel
           patientId={id}
 
@@ -751,15 +749,11 @@ export default function PatientDetailPage() {
 
       {/*
        * =====================================================
-       * PESTAÑAS QUE TODAVÍA NO IMPLEMENTAMOS
+       * PESTAÑA 2
+       * HISTORIA ODONTOLÓGICA
        * =====================================================
-       *
-       * Esto es temporal.
-       *
-       * Nos permite mostrar al cliente
-       * la estructura futura del sistema.
        */}
-      {activeTab === 2 && (
+      {canReadClinicalHistory && selectedTab === 2 && (
         <DentalHistoryPanel
           patientId={id}
           canEdit={
@@ -769,7 +763,7 @@ export default function PatientDetailPage() {
       )}
 
 
-      {activeTab === 3 && (
+      {canReadClinicalHistory && selectedTab === 3 && (
         <ConsultationsPanel
           patientId={id}
 
@@ -784,27 +778,32 @@ export default function PatientDetailPage() {
       )}
 
 
-      {activeTab === 4 && (
-        <Alert severity="info">
-          El módulo de Odontograma
-          se encuentra en construcción.
-        </Alert>
+      {canReadClinicalHistory && (selectedTab === 4 || selectedTab === 5) && (
+        canReadConsultationRecords ? (
+          <ConsultationRecordsPanel
+            key={id}
+            patientId={id}
+            section={selectedTab === 4 ? "odontogram" : "treatments"}
+            canEdit={canCreateConsultation}
+            onOpenConsultations={() => setActiveTab(3)}
+          />
+        ) : (
+          <Alert severity="info">
+            Este apartado requiere acceso clínico.
+          </Alert>
+        )
       )}
 
 
-      {activeTab === 5 && (
-        <Alert severity="info">
-          El módulo de Tratamientos
-          se encuentra en construcción.
-        </Alert>
+      {canReadClinicalHistory && selectedTab === 6 && (
+        <DocumentsPanel
+          patientId={id}
+          canEdit={canEditDocuments}
+        />
       )}
 
-
-      {activeTab === 6 && (
-        <Alert severity="info">
-          El módulo de Documentos
-          se encuentra en construcción.
-        </Alert>
+      {canManagePayments && selectedTab === 7 && (
+        <PatientPaymentsPanel patientId={id} />
       )}
 
     </Stack>

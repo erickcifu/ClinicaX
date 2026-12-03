@@ -13,24 +13,26 @@ import {
   MenuItem,
   Select,
   Stack,
+  TextField,
   Typography,
 } from "@mui/material";
 
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
-import WhatsAppIcon from "@mui/icons-material/WhatsApp";
-
 import {
   useEffect,
+  useId,
   useMemo,
   useState,
 } from "react";
 
 import {
   useMutation,
+  useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
 
 import {
+  getAppointmentDentists,
   updateAppointment,
 } from "../api/appointments.api.js";
 
@@ -41,10 +43,6 @@ import {
 import {
   useAuth,
 } from "../../auth/context/useAuth.js";
-
-import {
-  WHATSAPP_CONFIG,
-} from "../config/whatsapp.config.js";
 
 
 /*
@@ -95,159 +93,26 @@ const STATE_TRANSITIONS = {
 
 /*
  * ============================================================
- * TRANSICIONES SEGÚN ROL
+ * PERMISOS DE ESTADO SEGÚN ROL
  * ============================================================
  *
- * RECEPCIÓN:
- * - Confirma citas.
- * - Envía a espera.
- * - Puede cancelar.
- * - Puede marcar no asistió.
+ * El backend actual aplica estas reglas:
  *
- * ODONTÓLOGO:
- * - NO puede poner "En espera".
- * - Su principal flujo es:
+ * - ADMIN / SUPERADMIN / RECEPCION: pueden administrar el
+ *   estado de cualquier cita de su clínica.
+ * - ODONTOLOGO / ASISTENTE: solo pueden cambiar el estado
+ *   de sus propias citas y únicamente envían el campo estado.
+ * - PACIENTE: no puede cambiar estados.
  *
- *      CONFIRMADA
- *          ↓
- *      EN_CONSULTA
- *          ↓
- *      FINALIZADA
- *
- * ADMIN:
- * Tiene control completo de la agenda.
- *
- * SUPERADMIN:
- * También tiene control completo.
- *
- * ASISTENTE:
- * Puede manejar el flujo operativo de llegada,
- * pero no finalizar una consulta.
+ * Las transiciones válidas siguen siendo las definidas en
+ * STATE_TRANSITIONS. El frontend solo filtra las que el usuario
+ * realmente puede solicitar; el backend sigue siendo la autoridad.
  */
-
-const ROLE_TRANSITIONS = {
-  ADMIN: {
-    PROGRAMADA: [
-      "CONFIRMADA",
-      "EN_ESPERA",
-      "EN_CONSULTA",
-      "CANCELADA",
-      "NO_ASISTIO",
-    ],
-
-    CONFIRMADA: [
-      "EN_ESPERA",
-      "EN_CONSULTA",
-      "CANCELADA",
-      "NO_ASISTIO",
-    ],
-
-    EN_ESPERA: [
-      "EN_CONSULTA",
-      "CANCELADA",
-      "NO_ASISTIO",
-    ],
-
-    EN_CONSULTA: [
-      "FINALIZADA",
-    ],
-  },
-
-  SUPERADMIN: {
-    PROGRAMADA: [
-      "CONFIRMADA",
-      "EN_ESPERA",
-      "EN_CONSULTA",
-      "CANCELADA",
-      "NO_ASISTIO",
-    ],
-
-    CONFIRMADA: [
-      "EN_ESPERA",
-      "EN_CONSULTA",
-      "CANCELADA",
-      "NO_ASISTIO",
-    ],
-
-    EN_ESPERA: [
-      "EN_CONSULTA",
-      "CANCELADA",
-      "NO_ASISTIO",
-    ],
-
-    EN_CONSULTA: [
-      "FINALIZADA",
-    ],
-  },
-
-  RECEPCION: {
-    PROGRAMADA: [
-      "CONFIRMADA",
-      "EN_ESPERA",
-      "CANCELADA",
-      "NO_ASISTIO",
-    ],
-
-    CONFIRMADA: [
-      "EN_ESPERA",
-      "CANCELADA",
-      "NO_ASISTIO",
-    ],
-
-    EN_ESPERA: [
-      "CANCELADA",
-      "NO_ASISTIO",
-    ],
-
-    EN_CONSULTA: [],
-  },
-
-  ASISTENTE: {
-    PROGRAMADA: [
-      "CONFIRMADA",
-      "EN_ESPERA",
-      "CANCELADA",
-      "NO_ASISTIO",
-    ],
-
-    CONFIRMADA: [
-      "EN_ESPERA",
-      "NO_ASISTIO",
-    ],
-
-    EN_ESPERA: [
-      "NO_ASISTIO",
-    ],
-
-    EN_CONSULTA: [],
-  },
-
-  ODONTOLOGO: {
-    PROGRAMADA: [],
-
-    CONFIRMADA: [
-      "EN_CONSULTA",
-    ],
-
-    EN_ESPERA: [
-      "EN_CONSULTA",
-    ],
-
-    EN_CONSULTA: [
-      "FINALIZADA",
-    ],
-  },
-
-  PACIENTE: {
-    PROGRAMADA: [],
-    CONFIRMADA: [],
-    EN_ESPERA: [],
-    EN_CONSULTA: [],
-    FINALIZADA: [],
-    CANCELADA: [],
-    NO_ASISTIO: [],
-  },
-};
+const STATE_MANAGEMENT_ROLES = [
+  "ADMIN",
+  "SUPERADMIN",
+  "RECEPCION",
+];
 
 
 /*
@@ -276,6 +141,27 @@ function formatDateTime(value) {
   ).format(
     new Date(value)
   );
+}
+
+function toLocalDateTimeInput(value) {
+  if (!value) return "";
+
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Guatemala",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(new Date(value));
+  const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+
+  return `${values.year}-${values.month}-${values.day}T${values.hour}:${values.minute}`;
+}
+
+function toGuatemalaTimestamp(value) {
+  return value ? Date.parse(`${value}:00-06:00`) : NaN;
 }
 
 
@@ -354,165 +240,6 @@ function createGoogleCalendarUrl(
 
 /*
  * ============================================================
- * WHATSAPP
- * ============================================================
- */
-
-function getPatientPhone(
-  appointment
-) {
-  const patient =
-    appointment?.paciente;
-
-  if (!patient) {
-    return "";
-  }
-
-  /*
-   * Dependiendo de cómo esté definido el paciente
-   * en la respuesta del backend, intentamos encontrar
-   * el teléfono en los campos habituales.
-   *
-   * Cuando consolidemos el modelo del backend podemos
-   * dejar solamente el campo definitivo.
-   */
-  const phone =
-    patient.telefono ||
-    patient.telefono_celular ||
-    patient.celular ||
-    patient.whatsapp ||
-    "";
-
-  return String(phone)
-    .replace(/\D/g, "");
-}
-
-
-function createWhatsAppMessage(
-  appointment
-) {
-  const patient =
-    appointment?.paciente;
-
-  const patientName =
-    patient
-      ? `${patient.nombres} ${patient.apellidos}`
-      : "Paciente";
-
-  const dentistName =
-    appointment?.odontologo
-      ? `${appointment.odontologo.nombres} ${appointment.odontologo.apellidos}`
-      : "su odontólogo";
-
-  const appointmentDate =
-    appointment?.fecha_hora_inicio
-      ? new Intl.DateTimeFormat(
-          "es-GT",
-          {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-            timeZone:
-              "America/Guatemala",
-          }
-        ).format(
-          new Date(
-            appointment.fecha_hora_inicio
-          )
-        )
-      : "";
-
-  const appointmentTime =
-    appointment?.fecha_hora_inicio
-      ? new Intl.DateTimeFormat(
-          "es-GT",
-          {
-            hour: "numeric",
-            minute: "2-digit",
-            hour12: true,
-            timeZone:
-              "America/Guatemala",
-          }
-        ).format(
-          new Date(
-            appointment.fecha_hora_inicio
-          )
-        )
-      : "";
-
-  return [
-    `Hola ${patientName}, le escribimos de ClinicAX para confirmar su cita odontológica.`,
-
-    "",
-
-    `📅 Fecha: ${appointmentDate}`,
-
-    `🕐 Hora: ${appointmentTime}`,
-
-    `👨‍⚕️ Odontólogo: ${dentistName}`,
-
-    appointment?.motivo
-      ? `🦷 Motivo: ${appointment.motivo}`
-      : null,
-
-    "",
-
-    "Por favor responda este mensaje indicando:",
-
-    "CONFIRMO",
-
-    "si podrá asistir a su cita.",
-
-    "",
-
-    "Si necesita reprogramarla o tiene alguna duda, puede responder directamente a este mensaje.",
-
-    "",
-
-    "Gracias por confiar en nosotros.",
-  ]
-    .filter(
-      (line) =>
-        line !== null
-    )
-    .join("\n");
-}
-
-
-function createWhatsAppUrl(
-  appointment
-) {
-  const patientPhone =
-    getPatientPhone(
-      appointment
-    );
-
-  /*
-   * Si el paciente tiene teléfono,
-   * abrimos la conversación directamente.
-   *
-   * Si no tiene teléfono, utilizamos
-   * el número temporal configurado.
-   */
-  const phone =
-    patientPhone ||
-    WHATSAPP_CONFIG.TEST_NUMBER;
-
-  const message =
-    createWhatsAppMessage(
-      appointment
-    );
-
-  return (
-    `https://wa.me/${phone}?text=${encodeURIComponent(
-      message
-    )}`
-  );
-}
-
-
-/*
- * ============================================================
  * ROLES
  * ============================================================
  */
@@ -526,23 +253,29 @@ function getUserRoles(user) {
     return user.roles
       .map((role) => {
         if (typeof role === "string") {
-          return role;
+          return role.trim().toUpperCase();
         }
 
-        return (
+        return String(
           role?.codigo ||
           role?.code ||
           role?.rol ||
           role?.name ||
           role?.nombre ||
           ""
-        );
+        )
+          .trim()
+          .toUpperCase();
       })
       .filter(Boolean);
   }
 
   if (user.role) {
-    return [user.role];
+    return [
+      String(user.role)
+        .trim()
+        .toUpperCase(),
+    ];
   }
 
   return [];
@@ -575,6 +308,12 @@ export default function AppointmentDetailDialog({
   ] =
     useState("");
 
+  const [selectedDentistId, setSelectedDentistId] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
+  const [start, setStart] = useState("");
+  const [end, setEnd] = useState("");
+  const dentistLabelId = useId();
+
   useEffect(() => {
     if (
       open &&
@@ -585,11 +324,18 @@ export default function AppointmentDetailDialog({
       );
 
       setErrorMessage("");
+      setSelectedDentistId(String(appointment.id_odontologo));
+      setStart(toLocalDateTimeInput(appointment.fecha_hora_inicio));
+      setEnd(toLocalDateTimeInput(appointment.fecha_hora_fin));
     }
   }, [
     open,
     appointment,
   ]);
+
+  useEffect(() => {
+    setSuccessMessage("");
+  }, [open, appointment?.id_cita]);
 
 
   /*
@@ -606,6 +352,23 @@ export default function AppointmentDetailDialog({
         ),
       [user]
     );
+
+  const canReassign =
+    userRoles.some((role) => ["ADMIN", "RECEPCION"].includes(role)) &&
+    ["PROGRAMADA", "CONFIRMADA", "EN_ESPERA"].includes(appointment?.estado) &&
+    !appointment?.consulta;
+
+  const dentistsQuery = useQuery({
+    queryKey: ["appointment-dentists", user?.id_clinica],
+    queryFn: getAppointmentDentists,
+    enabled: open && canReassign,
+    refetchOnMount: "always",
+  });
+
+  const availableDentists = dentistsQuery.data ?? [];
+  const selectedDentist = availableDentists.find(
+    (dentist) => String(dentist.id_usuario) === selectedDentistId
+  );
 
 
   /*
@@ -624,61 +387,49 @@ export default function AppointmentDetailDialog({
         const currentState =
           appointment.estado;
 
-        /*
-         * SUPERADMIN y ADMIN
-         * tienen prioridad si están presentes.
-         */
-        const privilegedRole =
-          userRoles.find(
-            (role) =>
-              role === "SUPERADMIN" ||
-              role === "ADMIN"
+        const hasStateManagementRole =
+          userRoles.some((role) =>
+            STATE_MANAGEMENT_ROLES.includes(role)
           );
 
-        if (privilegedRole) {
+        const isOwnAppointment =
+          String(appointment.id_odontologo || "") ===
+          String(user?.id_usuario || user?.id || "");
+
+        /*
+         * Los roles administrativos pueden administrar
+         * cualquier cita de la clínica.
+         */
+        if (hasStateManagementRole) {
           return [
             currentState,
-
-            ...(
-              ROLE_TRANSITIONS[
-                privilegedRole
-              ]?.[
-                currentState
-              ] ||
-              STATE_TRANSITIONS[
-                currentState
-              ] ||
-              []
-            ),
+            ...(STATE_TRANSITIONS[currentState] || []),
           ];
         }
 
         /*
-         * Para el resto buscamos
-         * la primera transición disponible.
+         * Los roles clínicos no administrativos solo pueden
+         * operar sus propias citas.
          */
-        const roleTransitions =
-          userRoles
-            .map(
-              (role) =>
-                ROLE_TRANSITIONS[
-                  role
-                ]?.[
-                  currentState
-                ] || []
-            )
-            .find(
-              (transitions) =>
-                transitions.length > 0
-            ) || [];
+        const canOperateOwnAppointment =
+          userRoles.includes("ODONTOLOGO") ||
+          userRoles.includes("ASISTENTE");
 
-        return [
-          currentState,
-          ...roleTransitions,
-        ];
+        if (
+          canOperateOwnAppointment &&
+          isOwnAppointment
+        ) {
+          return [
+            currentState,
+            ...(STATE_TRANSITIONS[currentState] || []),
+          ];
+        }
+
+        return [currentState];
       },
       [
         appointment,
+        user,
         userRoles,
       ]
     );
@@ -699,19 +450,17 @@ export default function AppointmentDetailDialog({
   const mutation =
     useMutation({
       mutationFn:
-        async () => {
+        async (changes) => {
           return updateAppointment(
             appointment.id_cita,
-            {
-              estado:
-                selectedState,
-            }
+            changes
           );
         },
 
       onSuccess:
         async (
-          updatedAppointment
+          updatedAppointment,
+          changes
         ) => {
           await queryClient.invalidateQueries({
             queryKey: [
@@ -720,6 +469,13 @@ export default function AppointmentDetailDialog({
           });
 
           setErrorMessage("");
+          setSelectedState(updatedAppointment.estado);
+          setSelectedDentistId(String(updatedAppointment.id_odontologo));
+          setStart(toLocalDateTimeInput(updatedAppointment.fecha_hora_inicio));
+          setEnd(toLocalDateTimeInput(updatedAppointment.fecha_hora_fin));
+          setSuccessMessage(
+            changes.id_odontologo ? "Odontólogo y horario guardados correctamente." : ""
+          );
 
           onAppointmentUpdated?.(
             updatedAppointment
@@ -734,14 +490,46 @@ export default function AppointmentDetailDialog({
               ?.data
               ?.error
               ?.message ||
-              "No fue posible cambiar el estado de la cita"
+              "No fue posible actualizar la cita"
           );
+          setSuccessMessage("");
 
           setSelectedState(
             appointment.estado
           );
         },
     });
+
+  const startTimestamp = toGuatemalaTimestamp(start);
+  const endTimestamp = toGuatemalaTimestamp(end);
+  const rangeIsValid =
+    Number.isFinite(startTimestamp) &&
+    Number.isFinite(endTimestamp) &&
+    endTimestamp > startTimestamp;
+  const scheduleChanged =
+    start !== toLocalDateTimeInput(appointment?.fecha_hora_inicio) ||
+    end !== toLocalDateTimeInput(appointment?.fecha_hora_fin);
+  const dentistChanged = selectedDentistId !== String(appointment?.id_odontologo);
+  const canSaveSchedule =
+    canReassign &&
+    selectedDentist &&
+    rangeIsValid &&
+    (scheduleChanged || dentistChanged) &&
+    !mutation.isPending &&
+    !dentistsQuery.isFetching &&
+    !dentistsQuery.isError;
+
+  function handleSaveSchedule(event) {
+    event.preventDefault();
+    if (!canSaveSchedule) return;
+
+    const changes = { id_odontologo: selectedDentistId };
+    if (scheduleChanged) {
+      changes.fecha_hora_inicio = new Date(startTimestamp).toISOString();
+      changes.fecha_hora_fin = new Date(endTimestamp).toISOString();
+    }
+    mutation.mutate(changes);
+  }
 
 
   if (!appointment) {
@@ -758,10 +546,6 @@ export default function AppointmentDetailDialog({
     appointment.estado;
 
 
-  const patientPhone =
-    getPatientPhone(
-      appointment
-    );
 
 
   return (
@@ -830,6 +614,10 @@ export default function AppointmentDetailDialog({
             <Alert severity="error">
               {errorMessage}
             </Alert>
+          )}
+
+          {successMessage && (
+            <Alert severity="success">{successMessage}</Alert>
           )}
 
 
@@ -918,6 +706,105 @@ export default function AppointmentDetailDialog({
             </Typography>
           </Box>
 
+
+          {canReassign && (
+            <Stack component="form" spacing={1.5} onSubmit={handleSaveSchedule}>
+              {dentistsQuery.isError && (
+                <Alert
+                  severity="error"
+                  action={
+                    <Button color="inherit" onClick={() => dentistsQuery.refetch()}>
+                      Reintentar
+                    </Button>
+                  }
+                >
+                  No fue posible cargar los odontólogos disponibles.
+                </Alert>
+              )}
+              {dentistsQuery.isFetching && (
+                <Typography variant="body2" color="text.secondary" role="status">
+                  Cargando odontólogos...
+                </Typography>
+              )}
+              {dentistsQuery.isSuccess && !dentistsQuery.isFetching && availableDentists.length === 0 && (
+                <Alert severity="info">
+                  No hay odontólogos activos para programar esta cita.
+                </Alert>
+              )}
+              <FormControl size="small" fullWidth>
+                <InputLabel id={dentistLabelId}>Odontólogo para la cita</InputLabel>
+                <Select
+                  labelId={dentistLabelId}
+                  label="Odontólogo para la cita"
+                  value={selectedDentist ? selectedDentistId : ""}
+                  onChange={(event) => {
+                    setSelectedDentistId(String(event.target.value));
+                    setErrorMessage("");
+                    setSuccessMessage("");
+                  }}
+                  disabled={
+                    mutation.isPending ||
+                    dentistsQuery.isFetching ||
+                    dentistsQuery.isError ||
+                    availableDentists.length === 0
+                  }
+                >
+                  {availableDentists.map((dentist) => (
+                    <MenuItem key={dentist.id_usuario} value={String(dentist.id_usuario)}>
+                      {dentist.nombres} {dentist.apellidos}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
+                <TextField
+                  label="Fecha y hora de inicio"
+                  type="datetime-local"
+                  size="small"
+                  value={start}
+                  onChange={(event) => {
+                    setStart(event.target.value);
+                    setErrorMessage("");
+                    setSuccessMessage("");
+                  }}
+                  required
+                  fullWidth
+                  disabled={mutation.isPending}
+                  slotProps={{ inputLabel: { shrink: true } }}
+                  helperText="Hora de Guatemala"
+                />
+                <TextField
+                  label="Fecha y hora de finalización"
+                  type="datetime-local"
+                  size="small"
+                  value={end}
+                  onChange={(event) => {
+                    setEnd(event.target.value);
+                    setErrorMessage("");
+                    setSuccessMessage("");
+                  }}
+                  required
+                  fullWidth
+                  disabled={mutation.isPending}
+                  slotProps={{ inputLabel: { shrink: true } }}
+                  error={Boolean(start && end && !rangeIsValid)}
+                  helperText={
+                    start && end && !rangeIsValid
+                      ? "La finalización debe ser posterior al inicio."
+                      : "Hora de Guatemala"
+                  }
+                />
+              </Stack>
+              <Button
+                type="submit"
+                variant="contained"
+                disabled={!canSaveSchedule}
+                sx={{ alignSelf: { xs: "stretch", sm: "flex-end" } }}
+              >
+                {mutation.isPending ? "Guardando..." : "Guardar odontólogo y horario"}
+              </Button>
+            </Stack>
+          )}
 
           {appointment.motivo && (
             <Box>
@@ -1049,7 +936,7 @@ export default function AppointmentDetailDialog({
                     mutation.isPending
                   }
                   onClick={() =>
-                    mutation.mutate()
+                    mutation.mutate({ estado: selectedState })
                   }
                   sx={{
                     whiteSpace:
@@ -1076,7 +963,7 @@ export default function AppointmentDetailDialog({
 
 
           {/* =================================================
-              WHATSAPP
+              RECORDATORIOS AUTOMÁTICOS
               ================================================= */}
 
           <Box>
@@ -1087,53 +974,19 @@ export default function AppointmentDetailDialog({
                 mb: 1,
               }}
             >
-              Confirmación por WhatsApp
+              Recordatorios automáticos
             </Typography>
 
-            <Typography
-              variant="body2"
-              color="text.secondary"
+            <Alert
+              severity="info"
               sx={{
-                mb: 1.5,
+                alignItems: "flex-start",
               }}
             >
-              Envía al paciente un mensaje preparado
-              con los datos de su cita para que pueda
-              confirmar su asistencia.
-            </Typography>
-
-
-            <Button
-              variant="outlined"
-              startIcon={
-                <WhatsAppIcon />
-              }
-              onClick={() => {
-                window.open(
-                  createWhatsAppUrl(
-                    appointment
-                  ),
-                  "_blank",
-                  "noopener,noreferrer"
-                );
-              }}
-              sx={{
-                textTransform:
-                  "none",
-
-                borderRadius:
-                  2,
-
-                fontWeight:
-                  700,
-              }}
-            >
-              {
-                patientPhone
-                  ? "Enviar confirmación por WhatsApp"
-                  : "Abrir WhatsApp con mensaje preparado"
-              }
-            </Button>
+              Los recordatorios de la cita serán enviados
+              automáticamente por el sistema según la
+              configuración de la clínica.
+            </Alert>
 
           </Box>
 

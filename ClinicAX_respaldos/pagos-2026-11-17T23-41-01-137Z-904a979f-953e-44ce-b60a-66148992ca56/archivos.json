@@ -1,0 +1,54 @@
+[
+  {
+    "archivo": "apps/api/prisma/schema.prisma",
+    "creado": false
+  },
+  {
+    "archivo": "apps/api/src/modules/patients/patients.routes.js",
+    "creado": false
+  },
+  {
+    "archivo": "apps/web/src/features/patients/pages/PatientDetailPage.jsx",
+    "creado": false
+  },
+  {
+    "archivo": "apps/api/prisma/changes/04_pagos_pacientes.sql",
+    "creado": true
+  },
+  {
+    "archivo": "apps/api/src/modules/patients/payments/payments.controller.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/api/src/modules/patients/payments/payments.money.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/api/src/modules/patients/payments/payments.repository.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/api/src/modules/patients/payments/payments.routes.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/api/src/modules/patients/payments/payments.schema.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/api/src/modules/patients/payments/payments.service.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/web/src/features/patients/api/payments.api.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/web/src/features/patients/utils/payments-format.js",
+    "creado": true
+  },
+  {
+    "archivo": "apps/web/src/features/patients/components/PatientPaymentsPanel.jsx",
+    "creado": true
+  }
+]
