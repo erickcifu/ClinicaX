@@ -52,7 +52,7 @@ export function TreatmentCatalogContent({ user }) {
   }
   return (
     <Stack spacing={3}>
-      <Stack direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ sm: "center" }} justifyContent="space-between">
+      <Stack direction={{ xs: "column", sm: "row" }} spacing={2}   sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}>
         <Box>
           <Typography variant="h4" component="h1">Catálogo de tratamientos</Typography>
           <Typography color="text.secondary">Procedimientos y precios de tu clínica en quetzales.</Typography>
@@ -82,7 +82,7 @@ export function TreatmentCatalogContent({ user }) {
               {catalogErrorMessage(catalog.error)}
             </Alert>
           ) : searching || catalog.isPending ? (
-            <Stack direction="row" alignItems="center" spacing={1} role="status" sx={{ py: 4 }}>
+            <Stack direction="row"  spacing={1} role="status" sx={{ alignItems: "center",  py: 4 }}>
               <CircularProgress size={22} /><Typography>Buscando tratamientos…</Typography>
             </Stack>
           ) : (
@@ -98,7 +98,7 @@ export function TreatmentCatalogContent({ user }) {
                       <TableRow key={item.id_tratamiento}>
                         <TableCell>{item.codigo || "—"}</TableCell>
                         <TableCell sx={{ minWidth: 220, maxWidth: 600, overflowWrap: "anywhere" }}>
-                          <Typography fontWeight={600}>{item.nombre}</Typography>
+                          <Typography  sx={{ fontWeight: 600 }}>{item.nombre}</Typography>
                           {item.descripcion && <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: "pre-wrap" }}>{item.descripcion}</Typography>}
                         </TableCell>
                         <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>{formatCatalogPrice(item.precio_base)}</TableCell>
@@ -112,7 +112,7 @@ export function TreatmentCatalogContent({ user }) {
                   </TableBody>
                 </Table>
               </TableContainer>
-              <Stack direction={{ xs: "column", sm: "row" }} spacing={1} alignItems={{ sm: "center" }} justifyContent="space-between">
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={1}   sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}>
                 <Typography variant="body2">{data?.total ?? 0} tratamiento(s) · Página {data?.page ?? 1} de {data?.total_pages ?? 1}</Typography>
                 <Stack direction="row" spacing={1}>
                   <Button disabled={filters.page <= 1 || catalog.isFetching} onClick={() => setFilters((current) => ({ ...current, page: current.page - 1 }))}>Anterior</Button>

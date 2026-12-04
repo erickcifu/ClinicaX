@@ -355,11 +355,10 @@ export default function CreateTreatmentRecordDialog({
       fullWidth
       maxWidth="sm"
     >
-      <DialogTitle>
-        <Typography
-          variant="h6"
-          fontWeight={700}
-        >
+      <DialogTitle component="div">
+        <Typography variant="h6" component="h2" sx={{
+          fontWeight: 700
+        }}>
           {record
             ? "Editar tratamiento realizado"
             : "Registrar tratamiento realizado"}

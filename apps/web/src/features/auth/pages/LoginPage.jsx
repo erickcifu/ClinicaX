@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import LoginIcon from "@mui/icons-material/Login";
 
@@ -21,6 +21,7 @@ import {
 } from "react-router-dom";
 
 import { useAuth } from "../context/useAuth.js";
+import { connectionErrorMessage } from "../../../services/api-connection.js";
 
 function getDestination(location) {
   const previousLocation = location.state?.from;
@@ -46,11 +47,18 @@ export default function LoginPage() {
   const [contrasena, setContrasena] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const pendingRequest = useRef(null);
+
+  useEffect(() => () => pendingRequest.current?.abort(), []);
 
   const destination = getDestination(location);
 
   async function handleSubmit(event) {
     event.preventDefault();
+    if (pendingRequest.current) return;
+
+    const controller = new AbortController();
+    pendingRequest.current = controller;
 
     setErrorMessage("");
     setIsSubmitting(true);
@@ -59,17 +67,14 @@ export default function LoginPage() {
       await login({
         correo,
         contrasena,
-      });
+      }, { signal: controller.signal });
 
-      navigate(destination, { replace: true });
+      if (!controller.signal.aborted) navigate(destination, { replace: true });
     } catch (error) {
-      setErrorMessage(
-        error?.response?.data?.error?.message ||
-          error?.message ||
-          "No fue posible iniciar sesión"
-      );
+      if (!controller.signal.aborted) setErrorMessage(connectionErrorMessage(error));
     } finally {
-      setIsSubmitting(false);
+      if (pendingRequest.current === controller) pendingRequest.current = null;
+      if (!controller.signal.aborted) setIsSubmitting(false);
     }
   }
 
@@ -125,10 +130,9 @@ export default function LoginPage() {
         >
           <Stack spacing={3}>
             <Box>
-              <Typography
-                variant="h4"
-                fontWeight={700}
-              >
+              <Typography variant="h4" sx={{
+                fontWeight: 700
+              }}>
                 ClinicAX
               </Typography>
 

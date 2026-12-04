@@ -131,12 +131,10 @@ function InfoItem({
         {label}
       </Typography>
 
-      <Typography
-        fontWeight={500}
-        sx={{
-          wordBreak: "break-word",
-        }}
-      >
+      <Typography sx={{
+        fontWeight: 500,
+        wordBreak: "break-word"
+      }}>
         {value || "No registrado"}
       </Typography>
     </Box>
@@ -337,35 +335,28 @@ export default function PatientDetailPage() {
       {/*
        * ENCABEZADO DEL PACIENTE
        */}
-      <Stack
-        direction={{
-          xs: "column",
-          sm: "row",
-        }}
-        justifyContent="space-between"
-        alignItems={{
+      <Stack direction={{
+        xs: "column",
+        sm: "row"
+      }} spacing={2} sx={{
+        justifyContent: "space-between",
+        alignItems: {
           xs: "flex-start",
-          sm: "center",
-        }}
-        spacing={2}
-      >
+          sm: "center"
+        }
+      }}>
         <Box>
-          <Stack
-            direction="row"
-            alignItems="center"
-            spacing={1.5}
-            flexWrap="wrap"
-          >
-            <Typography
-              variant="h4"
-              fontWeight={700}
-              sx={{
-                fontSize: {
-                  xs: "1.8rem",
-                  md: "2.2rem",
-                },
-              }}
-            >
+          <Stack direction="row" spacing={1.5} sx={{
+            alignItems: "center",
+            flexWrap: "wrap"
+          }}>
+            <Typography variant="h4" sx={{
+              fontWeight: 700,
+              fontSize: {
+                xs: "1.8rem",
+                md: "2.2rem"
+              }
+            }}>
               {patient.nombres}{" "}
               {patient.apellidos}
             </Typography>
@@ -403,24 +394,17 @@ export default function PatientDetailPage() {
        *
        * Se mantiene visible al hacer scroll.
        */}
-      <Box
-        sx={{
-          position: "sticky",
-
-          top: {
-            xs: 64,
-            md: 72,
-          },
-
-          zIndex: 8,
-
-          bgcolor:
-            "background.default",
-
-          pt: 0.5,
-          pb: 1,
-        }}
-      >
+      <Box sx={{
+        position: "sticky",
+        top: {
+          xs: 64,
+          md: 72
+        },
+        zIndex: 8,
+        bgcolor: "background.default",
+        pt: 0.5,
+        pb: 1
+      }}>
         <Card
           variant="outlined"
           sx={{
@@ -536,10 +520,9 @@ export default function PatientDetailPage() {
             }}
           >
             <Stack spacing={3}>
-              <Typography
-                variant="h6"
-                fontWeight={700}
-              >
+              <Typography variant="h6" sx={{
+                fontWeight: 700
+              }}>
                 Información general
               </Typography>
 

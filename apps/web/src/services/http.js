@@ -1,4 +1,5 @@
 import axios from "axios";
+import { resolveApiBaseUrl } from "./api-connection.js";
 
 import {
   getAccessToken,
@@ -9,7 +10,7 @@ export const AUTH_UNAUTHORIZED_EVENT =
   "clinicax:unauthorized";
 
 export const http = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:3000",
+  baseURL: resolveApiBaseUrl(import.meta.env),
 
   headers: {
     "Content-Type": "application/json",
@@ -20,10 +21,13 @@ export const http = axios.create({
 
 http.interceptors.request.use(
   (config) => {
-    const token = getAccessToken();
+    const publicRequest = isPublicAuthRequest(config);
+    const token = publicRequest ? null : getAccessToken();
 
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
+    } else if (publicRequest) {
+      delete config.headers.Authorization;
     }
 
     return config;
@@ -34,9 +38,12 @@ http.interceptors.request.use(
 http.interceptors.response.use(
   (response) => response,
   (error) => {
+    const token = getAccessToken();
     if (
       error.response?.status === 401 &&
-      getAccessToken()
+      !isPublicAuthRequest(error.config) &&
+      token &&
+      error.config?.headers?.Authorization === `Bearer ${token}`
     ) {
       removeAccessToken();
 
@@ -48,3 +55,7 @@ http.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
+function isPublicAuthRequest(config) {
+  return /\/api\/v1\/(?:health(?:\/|$)|auth\/(?:login|activar-cuenta|restablecer-contrasena)(?:[/?#]|$))/.test(config?.url || "");
+}

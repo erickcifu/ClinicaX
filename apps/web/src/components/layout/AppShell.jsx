@@ -101,7 +101,7 @@ export default function AppShell() {
     <Box>
       <Toolbar>
         <Box>
-          <Typography variant="h6" color="primary" fontWeight={800}>
+          <Typography variant="h6" color="primary"  sx={{ fontWeight: 800 }}>
             {defaultBranding.appName}
           </Typography>
           <Typography variant="caption" color="text.secondary">
@@ -167,7 +167,7 @@ export default function AppShell() {
               ml: 2,
             }}
           >
-            <Typography variant="body2" fontWeight={700} noWrap>
+            <Typography variant="body2"  noWrap sx={{ fontWeight: 700 }}>
               {fullName || user?.correo}
             </Typography>
             <Typography variant="caption" sx={{ opacity: 0.85 }} noWrap>

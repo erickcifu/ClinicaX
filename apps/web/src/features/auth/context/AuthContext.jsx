@@ -97,8 +97,9 @@ export function AuthProvider({ children }) {
   }, [clearSession]);
 
   const login = useCallback(
-    async (credentials) => {
-      const session = await loginRequest(credentials);
+    async (credentials, options = {}) => {
+      const session = await loginRequest(credentials, options);
+      options.signal?.throwIfAborted();
 
       if (!session?.token || !session?.user) {
         throw new Error(

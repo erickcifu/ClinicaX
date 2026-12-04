@@ -1,0 +1,70 @@
+{
+  "tipo": "ClinicAX-acceso-v1",
+  "files": [
+    {
+      "archivo": "apps/web/vite.config.js",
+      "sha256_antes": "e1eefd0ed1639c88d1213884ef760516884db9e168190e223fee6b063ad3e088",
+      "sha256_despues": "bfdc8120a4f9c5289731a51d04143ae5fbf66c72504100c3f4f045c40be23e0b"
+    },
+    {
+      "archivo": "apps/web/src/services/http.js",
+      "sha256_antes": "bbd49dcb1390f93db844f7bd855720d6c5c05322bdf6f3cb3164d4e37862b244",
+      "sha256_despues": "0a41117df7b37bca741ea127752250fcde24d688ad3e3763ef3d8af92697f62e"
+    },
+    {
+      "archivo": "apps/web/src/features/auth/api/auth.api.js",
+      "sha256_antes": "e5bc1cb23c359ed4f0c4eb07fc5a2557baf0c459f7ada39b17a8322b17061a58",
+      "sha256_despues": "a0e074dd7ac6f5a264feae54fe4fc6a65dd7e3c755358842d958c87b8f6a2909"
+    },
+    {
+      "archivo": "apps/web/src/features/auth/context/AuthContext.jsx",
+      "sha256_antes": "e0dec3fa6e7c9eb29bd533579ee31f9cede6c130af0ccf07996bc6646f478126",
+      "sha256_despues": "3bb01c468eb51138c8e8697bd4ced1f63faea67bdfa8186fcd36dbf9306caa4e"
+    },
+    {
+      "archivo": "apps/web/src/features/auth/pages/LoginPage.jsx",
+      "sha256_antes": "f70e5092dcfcd964981a53fc47b6842ec81a56d5bf5a1e1e8206c5d17c65ae37",
+      "sha256_despues": "3732b2e748ce855b93f59f5cf67d8cf4483b5a670546d9b25b7003f940828567"
+    },
+    {
+      "archivo": "apps/web/src/components/layout/AppShell.jsx",
+      "sha256_antes": "3a1f0c761383480e6c5e78dd56daa3cbd192f98f62b75a835e59852256714c4d",
+      "sha256_despues": "8ebd7aa88683e0279c9ae57480e68cf81d06551478683a092126310797fb0ca6"
+    },
+    {
+      "archivo": "apps/web/src/features/patients/pages/PatientDetailPage.jsx",
+      "sha256_antes": "c40c16293b69188ba4194da2028e9cb51fb4fdaa8bb34ef87841fac54bb37741",
+      "sha256_despues": "f3f4fa2255d83541dfb58f3ed805c2df2cae5fc575a0bc3bcc25d8f73b6cdbdd"
+    },
+    {
+      "archivo": "apps/web/src/features/patients/components/odontogram/OdontogramDialog.jsx",
+      "sha256_antes": "3f5a625ef0ce017698b37cabae5da4db6ea8babb86417c2dfe735bf551697ad5",
+      "sha256_despues": "f9d99e11ea1080b268f6d061bac60378f20446cf3bb8d3735c6367ff2a385bf6"
+    },
+    {
+      "archivo": "apps/web/src/features/treatment-catalog/pages/TreatmentCatalogPage.jsx",
+      "sha256_antes": "5f3bd16d1f3dfca9f2892fdbd6228ba1194f5490e5bdcfb546bf96938952991f",
+      "sha256_despues": "b18bbd3bc3cd0a9b3b422e407feb22a7b73dd5b4474827f44f4c04cd4a525e56"
+    },
+    {
+      "archivo": "apps/web/src/features/patients/components/ConsultationDetailDialog.jsx",
+      "sha256_antes": "dfecea6e81b28f17ec0de92758f871c4b91e231ebbad1177e021a99146a83f1e",
+      "sha256_despues": "31d85f08ca3030d8f14250b1759664785a2707c0a8d967c7bca1981fc14501f2"
+    },
+    {
+      "archivo": "apps/web/src/features/patients/components/TreatmentRecordsPanel.jsx",
+      "sha256_antes": "e75fab3b6436ae4d82d1d5702c0eba44e0efb2c40f760a478c7cb9b301f1bf6c",
+      "sha256_despues": "b72b6a4ee80a74ba76d538267aca72ae23d5af600083531a95f43c7e1a30cf4e"
+    },
+    {
+      "archivo": "apps/web/src/features/patients/components/CreateTreatmentRecordDialog.jsx",
+      "sha256_antes": "913856d1d769239d4578a817654bded3f7eb5177d5486ec79b624c5a8fae79c8",
+      "sha256_despues": "42255ac42c2b0e6dec4da925831d2ea608b14933cd87e47a208ab06133960fba"
+    },
+    {
+      "archivo": "apps/web/src/services/api-connection.js",
+      "sha256_antes": null,
+      "sha256_despues": "cbb1393bd5cfb433ede50478fa64849cd00c919f678eaa4d788030ad0d2dfe7e"
+    }
+  ]
+}

@@ -28,7 +28,7 @@ export default function OdontogramDialog({
       fullWidth
       maxWidth="xl"
 
-      PaperProps={{
+      slotProps={{ paper: {
         sx: {
           minHeight:
             "85vh",
@@ -36,14 +36,13 @@ export default function OdontogramDialog({
           maxHeight:
             "92vh",
         },
-      }}
+      } }}
     >
-      <DialogTitle>
+      <DialogTitle component="div">
         <Stack spacing={0.3}>
-          <Typography
-            variant="h6"
-            fontWeight={700}
-          >
+          <Typography variant="h6" component="h2" sx={{
+            fontWeight: 700
+          }}>
             Odontograma
           </Typography>
 

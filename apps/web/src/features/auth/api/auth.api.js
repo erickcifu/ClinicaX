@@ -1,9 +1,12 @@
 import { http } from "../../../services/http.js";
+import { waitForApi } from "../../../services/api-connection.js";
 
-export async function loginRequest(credentials) {
+export async function loginRequest(credentials, { signal } = {}) {
+  if (import.meta.env.DEV) await waitForApi(http, { signal });
   const response = await http.post(
     "/api/v1/auth/login",
-    credentials
+    credentials,
+    { signal }
   );
 
   return response.data.data;

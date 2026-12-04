@@ -193,23 +193,20 @@ export default function TreatmentRecordsPanel({
         {/*
          * CABECERA
          */}
-        <Stack
-          direction={{
-            xs: "column",
-            sm: "row",
-          }}
-          justifyContent="space-between"
-          alignItems={{
+        <Stack direction={{
+          xs: "column",
+          sm: "row"
+        }} spacing={2} sx={{
+          justifyContent: "space-between",
+          alignItems: {
             xs: "stretch",
-            sm: "center",
-          }}
-          spacing={2}
-        >
+            sm: "center"
+          }
+        }}>
           <Box>
-            <Typography
-              variant="subtitle1"
-              fontWeight={700}
-            >
+            <Typography variant="subtitle1" sx={{
+              fontWeight: 700
+            }}>
               Tratamientos realizados
             </Typography>
 
@@ -277,22 +274,20 @@ export default function TreatmentRecordsPanel({
 
               <Stack spacing={2}>
 
-                <Stack
-                  direction={{
-                    xs: "column",
-                    sm: "row",
-                  }}
-                  justifyContent="space-between"
-                  alignItems={{
+                <Stack direction={{
+                  xs: "column",
+                  sm: "row"
+                }} spacing={1} sx={{
+                  justifyContent: "space-between",
+                  alignItems: {
                     xs: "flex-start",
-                    sm: "center",
-                  }}
-                  spacing={1}
-                >
+                    sm: "center"
+                  }
+                }}>
                   <Box>
-                    <Typography
-                      fontWeight={700}
-                    >
+                    <Typography sx={{
+                      fontWeight: 700
+                    }}>
                       {
                         record
                           .tratamientos
@@ -312,10 +307,9 @@ export default function TreatmentRecordsPanel({
                   </Box>
 
 
-                  <Typography
-                    fontWeight={700}
-                    color="primary"
-                  >
+                  <Typography color="primary" sx={{
+                    fontWeight: 700
+                  }}>
                     {formatMoney(
                       record.valor
                     )}

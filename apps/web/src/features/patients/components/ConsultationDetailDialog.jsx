@@ -437,23 +437,20 @@ export default function ConsultationDetailDialog({
          * CABECERA
          * ===============================================
          */}
-        <DialogTitle>
-          <Stack
-            direction={{
-              xs: "column",
-              sm: "row",
-            }}
-            justifyContent="space-between"
-            alignItems={{
+        <DialogTitle component="div">
+          <Stack direction={{
+            xs: "column",
+            sm: "row"
+          }} spacing={1} sx={{
+            justifyContent: "space-between",
+            alignItems: {
               xs: "flex-start",
-              sm: "center",
-            }}
-            spacing={1}
-          >
-            <Typography
-              variant="h6"
-              fontWeight={700}
-            >
+              sm: "center"
+            }
+          }}>
+            <Typography variant="h6" component="h2" sx={{
+              fontWeight: 700
+            }}>
               {consultationId
                 ? `Consulta #${consultationId}`
                 : "Consulta"}
@@ -558,13 +555,10 @@ export default function ConsultationDetailDialog({
                * =========================================
                */}
               <Box>
-                <Typography
-                  variant="subtitle1"
-                  fontWeight={700}
-                  sx={{
-                    mb: 1.5,
-                  }}
-                >
+                <Typography variant="subtitle1" sx={{
+                  fontWeight: 700,
+                  mb: 1.5
+                }}>
                   Información de la consulta
                 </Typography>
 
@@ -712,24 +706,21 @@ export default function ConsultationDetailDialog({
                * SIGNOS VITALES
                * =========================================
                */}
-              <Stack
-                direction={{
-                  xs: "column",
-                  sm: "row",
-                }}
-                justifyContent="space-between"
-                alignItems={{
+              <Stack direction={{
+                xs: "column",
+                sm: "row"
+              }} spacing={2} sx={{
+                justifyContent: "space-between",
+                alignItems: {
                   xs: "stretch",
-                  sm: "center",
-                }}
-                spacing={2}
-              >
+                  sm: "center"
+                }
+              }}>
 
                 <Box>
-                  <Typography
-                    variant="subtitle1"
-                    fontWeight={700}
-                  >
+                  <Typography variant="subtitle1" sx={{
+                    fontWeight: 700
+                  }}>
                     Signos vitales
                   </Typography>
 
@@ -834,24 +825,21 @@ export default function ConsultationDetailDialog({
                * ODONTOGRAMA
                * =========================================
                */}
-              <Stack
-                direction={{
-                  xs: "column",
-                  sm: "row",
-                }}
-                justifyContent="space-between"
-                alignItems={{
+              <Stack direction={{
+                xs: "column",
+                sm: "row"
+              }} spacing={2} sx={{
+                justifyContent: "space-between",
+                alignItems: {
                   xs: "stretch",
-                  sm: "center",
-                }}
-                spacing={2}
-              >
+                  sm: "center"
+                }
+              }}>
 
                 <Box>
-                  <Typography
-                    variant="subtitle1"
-                    fontWeight={700}
-                  >
+                  <Typography variant="subtitle1" sx={{
+                    fontWeight: 700
+                  }}>
                     Odontograma
                   </Typography>
 
@@ -1072,41 +1060,32 @@ function CardVitalSigns({
   number,
 }) {
   return (
-    <Box
-      sx={{
-        border: 1,
-        borderColor:
-          "divider",
-
-        borderRadius: 3,
-
-        p: {
-          xs: 2,
-          sm: 2.5,
-        },
-
-        bgcolor:
-          "background.paper",
-      }}
-    >
+    <Box sx={{
+      border: 1,
+      borderColor: "divider",
+      borderRadius: 3,
+      p: {
+        xs: 2,
+        sm: 2.5
+      },
+      bgcolor: "background.paper"
+    }}>
 
       <Stack spacing={2}>
 
         {/*
          * CABECERA
          */}
-        <Stack
-          direction={{
-            xs: "column",
-            sm: "row",
-          }}
-          justifyContent="space-between"
-          spacing={1}
-        >
+        <Stack direction={{
+          xs: "column",
+          sm: "row"
+        }} spacing={1} sx={{
+          justifyContent: "space-between"
+        }}>
 
-          <Typography
-            fontWeight={700}
-          >
+          <Typography sx={{
+            fontWeight: 700
+          }}>
             Toma #{number}
           </Typography>
 
@@ -1345,9 +1324,9 @@ function VitalValue({
       </Typography>
 
 
-      <Typography
-        fontWeight={600}
-      >
+      <Typography sx={{
+        fontWeight: 600
+      }}>
         {value}
       </Typography>
 
